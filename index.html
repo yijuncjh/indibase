@@ -200,6 +200,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .tag.main{color:var(--teal);border-color:transparent;background:var(--teal-soft)}
 .tag.sub{color:var(--accent);border-color:transparent;background:var(--accent-soft)}
 .size{font-size:10px;color:var(--ink3);font-weight:600;margin-left:auto}
+.by{font-size:10px;color:var(--ink3);font-weight:700;margin-left:auto;max-width:112px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dl{position:absolute;right:10px;bottom:11px;width:30px;height:30px;border-radius:7px;
   background:var(--bg);border:1px solid var(--line2);color:var(--ink2);
   display:flex;align-items:center;justify-content:center;font-size:14px;transition:.18s}
@@ -230,6 +232,16 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .kv{display:grid;grid-template-columns:88px 1fr;gap:8px 14px;font-size:12px}
 .kv dt{color:var(--ink3);font-weight:600}
 .kv dd{color:var(--ink2);word-break:break-all}
+.kv dd a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft)}
+.notes{margin-top:20px;border-top:1px solid var(--line);padding-top:17px}
+.notes h3{font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--ink2);margin-bottom:6px}
+.notes p{font-size:12.5px;line-height:1.78;color:var(--ink2);margin-bottom:15px}
+.notes p:last-child{margin-bottom:0}
+.note-tip{margin-top:15px;padding:9px 11px;border-radius:6px;background:var(--bg);
+  border:1px solid var(--line);font-size:10.5px;color:var(--ink3);line-height:1.65}
+.notice-link{margin-left:auto;color:var(--ink3);font-size:11px;text-decoration:none;
+  border-bottom:1px solid var(--line2);padding-bottom:1px;transition:.16s;white-space:nowrap}
+.notice-link:hover{color:var(--accent);border-color:var(--accent)}
 .actions{display:flex;gap:9px;margin-top:22px}
 .btn{border-radius:7px;padding:9px 18px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid var(--line2);transition:.16s}
 .btn:hover{transform:translateY(-1px)}
@@ -382,8 +394,15 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
         <dt data-i18n="dType">类型</dt><dd id="mtype"></dd>
         <dt data-i18n="dWindow">显示窗口</dt><dd id="mwin"></dd>
         <dt data-i18n="dShape">绘制形态</dt><dd id="mshape"></dd>
+        <dt data-i18n="dAuthor">原作者</dt><dd id="mauthor"></dd>
         <dt data-i18n="dSize">文件大小</dt><dd id="msize"></dd>
       </dl>
+      <div class="notes">
+        <h3 data-i18n="dAbout">指标说明</h3><p id="mdesc"></p>
+        <h3 data-i18n="dUse">适用场景</h3><p id="muse"></p>
+        <h3 data-i18n="dParams">常见参数</h3><p id="mparam"></p>
+        <div class="note-tip" data-i18n="noteTip"></div>
+      </div>
       <div class="actions">
         <a class="btn btn-primary" id="mdl" href="#" download data-i18n="download">下载源码</a>
         <button class="btn btn-ghost" onclick="closeModal()" data-i18n="closeBtn">关闭</button>
@@ -412,7 +431,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
        data-full-width-responsive="true"></ins>
   <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 -->
-<footer class="footer"><div class="container footer-in"><b>indibase</b><span class="fdot"></span><span data-i18n="footer">分类信息整理自原站 · 仅供学习研究，版权归原作者所有</span></div></footer>
+<footer class="footer"><div class="container footer-in"><b>indibase</b><span class="fdot"></span><span data-i18n="footer">分类信息整理自原站 · 仅供学习研究，版权归原作者所有</span><a class="notice-link" href="notice.html" data-i18n="noticeLink">免责与版权</a></div></footer>
 
 <script src="data.js"></script>
 <script>
@@ -439,7 +458,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
       emptyTitle:"没有匹配的指标", emptyTip:"换个关键词，或放宽筛选条件",
       loadMore:"加载更多", endText:"— 已加载全部 —",
       dPlatform:"平台", dType:"类型", dWindow:"显示窗口", dShape:"绘制形态",
-      dSize:"文件大小", download:"下载源码", closeBtn:"关闭",
+      dSize:"文件大小", dAuthor:"原作者", dAbout:"指标说明", dUse:"适用场景", dParams:"常见参数",
+      noteTip:"说明由本站按指标类型整理，仅供参考；具体参数与算法以源码为准。",
+      eaNote:"名称含 EA，可能为自动化交易程序，使用前请自行确认。",
+      download:"下载源码", closeBtn:"关闭", noticeLink:"免责与版权",
       footer:"分类信息整理自原站 · 仅供学习研究，版权归原作者所有",
       grpMain:"主图", grpSub:"副图", noPreview:"NO PREVIEW", previewLabel:"预览",
       visits:"访问",
@@ -459,7 +481,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
       emptyTitle:"No matching indicator", emptyTip:"Try another keyword or relax the filters",
       loadMore:"Load more", endText:"— All loaded —",
       dPlatform:"Platform", dType:"Type", dWindow:"Window", dShape:"Style",
-      dSize:"File size", download:"Download", closeBtn:"Close",
+      dSize:"File size", dAuthor:"Author", dAbout:"About", dUse:"When to use", dParams:"Common parameters",
+      noteTip:"Notes are compiled by this site by indicator type, for reference only. See the source for exact parameters and logic.",
+      eaNote:"Name suggests an EA (automated trading program); verify before use.",
+      download:"Download", closeBtn:"Close", noticeLink:"Notice & Copyright",
       footer:"Categories from the original site · For study only · Copyright belongs to the original author",
       grpMain:"Main chart", grpSub:"Sub window", noPreview:"NO PREVIEW", previewLabel:"PREVIEW",
       visits:"Views",
@@ -479,7 +504,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
       emptyTitle:"該当するインジケーターがありません", emptyTip:"キーワードやフィルターを変更してください",
       loadMore:"さらに表示", endText:"— すべて表示しました —",
       dPlatform:"プラットフォーム", dType:"タイプ", dWindow:"ウィンドウ", dShape:"形式",
-      dSize:"ファイルサイズ", download:"ダウンロード", closeBtn:"閉じる",
+      dSize:"ファイルサイズ", dAuthor:"原作者", dAbout:"指標の説明", dUse:"活用場面", dParams:"主なパラメータ",
+      noteTip:"説明は当サイトが指標の種類ごとに整理した参考情報です。正確なパラメータと計算はソースを参照してください。",
+      eaNote:"名前に EA を含みます。自動売買プログラムの可能性があるため、使用前にご確認ください。",
+      download:"ダウンロード", closeBtn:"閉じる", noticeLink:"免責・著作権",
       footer:"分類情報は元サイトに基づきます · 学習用 · 著作権は原作者にあります",
       grpMain:"メイン", grpSub:"サブ", noPreview:"プレビューなし", previewLabel:"プレビュー",
       visits:"閲覧",
@@ -632,10 +660,14 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     var winTag=x.w?'<span class="tag '+(x.w==="主图"?"main":"sub")+'">'+esc(ct(x.w))+'</span>':'';
     var shapeTag=x.s?'<span class="tag" title="'+esc(ct(x.s))+'">'+esc(ct(x.s))+'</span>':'';
     var badge=x.w?'<span class="winbadge '+(x.w==="副图"?"sub":"")+'">'+esc(ct(x.w))+'</span>':'';
+    var crName=x.cr?(String(x.cr).split(",")[0].replace(/^.*?\bby\s+/i,"").trim()||x.cr):"";
+    var by=x.cr
+      ? '<span class="by" title="© '+esc(x.cr)+'">© '+esc(crName)+'</span>'
+      : '<span class="size">'+(x.b/1024).toFixed(1)+' KB</span>';
     return '<article class="card" style="animation-delay:'+Math.min(i%12,12)*18+'ms" onclick="window.__open('+i+')">'
       +'<div class="thumb">'+img+'<span class="plat '+esc(x.p)+'"><i></i>'+x.p.toUpperCase()+'</span>'+badge+'</div>'
       +'<div class="body"><div class="name" title="'+esc(x.n)+'">'+esc(x.n)+'</div>'
-      +'<div class="tags">'+winTag+shapeTag+'<span class="size">'+(x.b/1024).toFixed(1)+' KB</span></div></div>'
+      +'<div class="tags">'+winTag+shapeTag+by+'</div></div>'
       +'<a class="dl" href="'+esc(base+x.f)+'" download="'+esc(x.n+'.'+x.t)+'" '
       +'title="'+t("download")+' '+esc(x.n)+'" onclick="event.stopPropagation()">↓</a></article>';
   }
@@ -663,6 +695,19 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     document.getElementById("mwin").textContent=x.w?ct(x.w):"—";
     document.getElementById("mshape").textContent=x.s?ct(x.s):"—";
     document.getElementById("msize").textContent=(x.b/1024).toFixed(1)+" KB";
+    var au=document.getElementById("mauthor");
+    if(x.cr){
+      if(x.lk && /^(https?:|mailto:)/i.test(x.lk)){
+        au.innerHTML='<a href="'+esc(x.lk)+'" target="_blank" rel="noopener nofollow">'+esc(x.cr)+'</a>';
+      }else{ au.textContent=x.cr; }
+    }else if(x.lk && /^(https?:|mailto:)/i.test(x.lk)){
+      var shown=x.lk.replace(/^mailto:/i,"").replace(/^https?:\/\//i,"").replace(/\/$/,"");
+      au.innerHTML='<a href="'+esc(x.lk)+'" target="_blank" rel="noopener nofollow">'+esc(shown)+'</a>';
+    }else{ au.textContent="—"; }
+    var nt=(window.NOTES||{})[x.nt||""];
+    document.getElementById("mdesc").textContent=nt?(nt[0]+(x.ea?" "+t("eaNote"):"")):(x.ea?t("eaNote"):"—");
+    document.getElementById("muse").textContent=nt?nt[1]:"—";
+    document.getElementById("mparam").textContent=nt?nt[2]:"—";
     var a=document.getElementById("mdl");
     a.href=base+x.f; a.download=x.n+"."+x.t;
     document.getElementById("modal").classList.add("show");
