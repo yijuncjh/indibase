@@ -1,0 +1,165 @@
+//+---------------------------------------------------------------------+ 
+//|                                              HistVolatility_HTF.mq5 | 
+//|                                  Copyright © 2015, Nikolay Kositsin | 
+//|                                 Khabarovsk,   farria@mail.redcom.ru | 
+//+---------------------------------------------------------------------+  
+#property copyright "Copyright © 2015, Nikolay Kositsin"
+#property link "farria@mail.redcom.ru"
+//---- номер версии индикатора
+#property version   "1.60"
+//---- отрисовка индикатора в отдельном окне
+#property indicator_separate_window
+//---- количество индикаторных буферов 2
+#property indicator_buffers 2 
+//---- использовано всего одно графическое построение
+#property indicator_plots   1
+//+----------------------------------------------+
+//| Объявление констант                          |
+//+----------------------------------------------+
+#define RESET 0                               // константа для возврата терминалу команды на пересчет индикатора
+#define INDICATOR_NAME "HistVolatility"       // константа для имени индикатора
+//+----------------------------------------------+
+//| Параметры отрисовки индикатора               |
+//+----------------------------------------------+
+//---- отрисовка индикатора в виде многоцветной гистограммы
+#property indicator_type1   DRAW_COLOR_HISTOGRAM
+//---- в качестве окраски гистограммы использовано три цвета
+#property indicator_color1 clrGray,clrPurple,clrDarkTurquoise
+//---- гистограммы индикатора - непрерывная кривая
+#property indicator_style1  STYLE_SOLID
+//---- толщина линии индикатора равна 3
+#property indicator_width1  3
+//---- отображение метки индикатора
+#property indicator_label1  INDICATOR_NAME
+//+----------------------------------------------+
+//| Объявление перечислений                      |
+//+----------------------------------------------+
+enum Scale_ //Тип константы
+  {
+   S1_ = 1,     //1
+   S2_,         //2
+   S3_          //3
+  };
+//+----------------------------------------------+
+//| Входные параметры индикатора                 |
+//+----------------------------------------------+ 
+input ENUM_TIMEFRAMES TimeFrame=PERIOD_H4; // Период графика
+input int Per=21;
+input Scale_ Scale=S3_;
+input int Trading_Day_In_Year=365;
+input int Percent=100;
+input double Coeff=1;
+input int Shift=0; // Сдвиг индикатора по горизонтали в барах
+//+----------------------------------------------+
+//---- объявление динамических массивов, которые будут в 
+//---- дальнейшем использованы в качестве индикаторных буферов
+double IndBuffer[],ColorIndBuffer[];
+//---- объявление строковых переменных
+string Symbol_,Word;
+//---- объявление целочисленных переменных начала отсчета данных
+int min_rates_total;
+//---- объявление целочисленных переменных для хендлов индикаторов
+int Ind_Handle;
+//+------------------------------------------------------------------+    
+//| Custom indicator initialization function                         | 
+//+------------------------------------------------------------------+  
+int OnInit()
+  {
+//---- проверка периодов графиков на корректность
+   if(TimeFrame<Period() && TimeFrame!=PERIOD_CURRENT)
+     {
+      Print("Период графика для индикатора HistVolatility не может быть меньше периода текущего графика");
+      return(INIT_FAILED);
+     }
+//---- инициализация переменных 
+   min_rates_total=2;
+   Symbol_=Symbol();
+   Word=INDICATOR_NAME+" индикатор: "+Symbol_+StringSubstr(EnumToString(_Period),7,-1);
+//---- получение хендла индикатора HistVolatility
+   Ind_Handle=iCustom(Symbol_,TimeFrame,"HistVolatility",Per,Scale,Trading_Day_In_Year,Percent,Coeff,0);
+   if(Ind_Handle==INVALID_HANDLE)
+     {
+      Print(" Не удалось получить хендл индикатора HistVolatility");
+      return(INIT_FAILED);
+     }
+//---- превращение динамического массива в индикаторный буфер
+   SetIndexBuffer(0,IndBuffer,INDICATOR_DATA);
+//---- осуществление сдвига начала отсчета отрисовки индикатора 1
+   PlotIndexSetInteger(0,PLOT_DRAW_BEGIN,min_rates_total);
+//---- установка значений индикатора, которые не будут видимы на графике
+   PlotIndexSetDouble(0,PLOT_EMPTY_VALUE,EMPTY_VALUE);
+//---- осуществление сдвига индикатора по горизонтали
+   PlotIndexSetInteger(0,PLOT_SHIFT,Shift);
+//---- индексация элементов в буфере как в таймсерии
+   ArraySetAsSeries(IndBuffer,true);
+//---- превращение динамического массива в цветовой, индексный буфер   
+   SetIndexBuffer(1,ColorIndBuffer,INDICATOR_COLOR_INDEX);
+//---- индексация элементов в буфере как в таймсерии
+   ArraySetAsSeries(ColorIndBuffer,true);
+//--- создание имени для отображения в отдельном подокне и во всплывающей подсказке
+   IndicatorSetString(INDICATOR_SHORTNAME,INDICATOR_NAME);
+//--- определение точности отображения значений индикатора
+   IndicatorSetInteger(INDICATOR_DIGITS,_Digits+1);
+//---- завершение инициализации
+   return(INIT_SUCCEEDED);
+  }
+//+------------------------------------------------------------------+  
+//| Custom iteration function                                        | 
+//+------------------------------------------------------------------+  
+int OnCalculate(const int rates_total,    // количество истории в барах на текущем тике
+                const int prev_calculated,// количество истории в барах на предыдущем тике
+                const datetime &time[],
+                const double &open[],
+                const double &high[],
+                const double &low[],
+                const double &close[],
+                const long &tick_volume[],
+                const long &volume[],
+                const int &spread[])
+  {
+//---- проверка количества баров на достаточность для расчета
+   if(rates_total<min_rates_total) return(RESET);
+   if(BarsCalculated(Ind_Handle)<Bars(Symbol(),TimeFrame)) return(prev_calculated);
+//---- объявления локальных переменных 
+   double Ind[1],Col[1];
+   int limit,bar;
+   datetime IndTime[1];
+   static uint LastCountBar;
+//---- расчеты необходимого количества копируемых данных и
+//---- стартового номера limit для цикла пересчета баров
+   if(prev_calculated>rates_total || prev_calculated<=0)// проверка на первый старт расчета индикатора
+     {
+      limit=rates_total-min_rates_total-1; // стартовый номер для расчета всех баров
+      LastCountBar=rates_total;
+     }
+   else limit=int(LastCountBar)+rates_total-prev_calculated; // стартовый номер для расчета новых баров 
+//---- индексация элементов в массивах как в таймсериях  
+   ArraySetAsSeries(time,true);
+//---- основной цикл расчета индикатора
+   for(bar=limit; bar>=0 && !IsStopped(); bar--)
+     {
+      //---- обнулим содержимое индикаторных буферов до расчета
+      IndBuffer[bar]=EMPTY_VALUE;
+      //---- копируем вновь появившиеся данные в массив IndTime
+      if(CopyTime(Symbol_,TimeFrame,time[bar],1,IndTime)<=0) return(RESET);
+      //----
+      if(time[bar]>=IndTime[0] && time[bar+1]<IndTime[0])
+        {
+         LastCountBar=bar;
+         //---- копируем вновь появившиеся данные в массив Ind
+         if(CopyBuffer(Ind_Handle,0,time[bar],1,Ind)<=0) return(RESET);
+         if(CopyBuffer(Ind_Handle,1,time[bar],1,Col)<=0) return(RESET);
+         //----
+         IndBuffer[bar]=Ind[0];
+         ColorIndBuffer[bar]=Col[0];
+        }
+      else
+        {
+         IndBuffer[bar]=IndBuffer[bar+1];
+         ColorIndBuffer[bar]=ColorIndBuffer[bar+1];
+        }
+     }
+//----     
+   return(rates_total);
+  }
+//+------------------------------------------------------------------+
