@@ -633,6 +633,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     });
     document.getElementById("end").textContent=d.endText;
     renderKpis();renderRows();render();
+    // 弹窗开着时，正文与显示窗口/形态也要跟着换语言
+    if(openItem && document.getElementById("modal").classList.contains("show")) fillDetail(openItem);
   }
 
   function apply(){
@@ -682,6 +684,18 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     window.__view=view; window.__state=state; window.__lang=lang;
   }
 
+  // 详情页里所有「随语言变化」的正文集中在这里，供打开弹窗与切换语言复用
+  var openItem = null;
+  function fillDetail(x){
+    document.getElementById("mwin").textContent=x.w?ct(x.w):"—";
+    document.getElementById("mshape").textContent=x.s?ct(x.s):"—";
+    var rec=(window.NOTES||{})[x.nt||""];
+    var nt=rec ? (rec[lang]||rec.zh) : null;
+    document.getElementById("mdesc").textContent=nt?(nt[0]+(x.ea?" "+t("eaNote"):"")):(x.ea?t("eaNote"):"—");
+    document.getElementById("muse").textContent=nt?nt[1]:"—";
+    document.getElementById("mparam").textContent=nt?nt[2]:"—";
+  }
+
   window.__open=function(i){
     var x=window.__view[i]; if(!x) return;
     document.getElementById("mimg").innerHTML='<div class="preview"><span class="preview-cap" data-i18n="previewLabel">'+t("previewLabel")+'</span>'
@@ -692,8 +706,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     document.getElementById("mname").textContent=x.n;
     document.getElementById("mplat").textContent=x.p.toUpperCase();
     document.getElementById("mtype").textContent=x.t.toUpperCase();
-    document.getElementById("mwin").textContent=x.w?ct(x.w):"—";
-    document.getElementById("mshape").textContent=x.s?ct(x.s):"—";
     document.getElementById("msize").textContent=(x.b/1024).toFixed(1)+" KB";
     var au=document.getElementById("mauthor");
     if(x.cr){
@@ -704,15 +716,13 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
       var shown=x.lk.replace(/^mailto:/i,"").replace(/^https?:\/\//i,"").replace(/\/$/,"");
       au.innerHTML='<a href="'+esc(x.lk)+'" target="_blank" rel="noopener nofollow">'+esc(shown)+'</a>';
     }else{ au.textContent="—"; }
-    var nt=(window.NOTES||{})[x.nt||""];
-    document.getElementById("mdesc").textContent=nt?(nt[0]+(x.ea?" "+t("eaNote"):"")):(x.ea?t("eaNote"):"—");
-    document.getElementById("muse").textContent=nt?nt[1]:"—";
-    document.getElementById("mparam").textContent=nt?nt[2]:"—";
+    openItem=x;
+    fillDetail(x);
     var a=document.getElementById("mdl");
     a.href=base+x.f; a.download=x.n+"."+x.t;
     document.getElementById("modal").classList.add("show");
   };
-  window.closeModal=function(){document.getElementById("modal").classList.remove("show");};
+  window.closeModal=function(){openItem=null;document.getElementById("modal").classList.remove("show");};
   document.getElementById("modal").addEventListener("click",function(e){if(e.target===this) window.closeModal();});
   document.addEventListener("keydown",function(e){if(e.key==="Escape") window.closeModal();});
 
