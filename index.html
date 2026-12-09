@@ -371,7 +371,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
         <dt data-i18n="dWindow">显示窗口</dt><dd id="mwin"></dd>
         <dt data-i18n="dShape">绘制形态</dt><dd id="mshape"></dd>
         <dt data-i18n="dSize">文件大小</dt><dd id="msize"></dd>
-        <dt data-i18n="dPath">文件路径</dt><dd id="mpath"></dd>
       </dl>
       <div class="actions">
         <a class="btn btn-primary" id="mdl" href="#" download data-i18n="download">下载源码</a>
@@ -409,7 +408,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
       emptyTitle:"没有匹配的指标", emptyTip:"换个关键词，或放宽筛选条件",
       loadMore:"加载更多", endText:"— 已加载全部 —",
       dPlatform:"平台", dType:"类型", dWindow:"显示窗口", dShape:"绘制形态",
-      dSize:"文件大小", dPath:"文件路径", download:"下载源码", closeBtn:"关闭",
+      dSize:"文件大小", download:"下载源码", closeBtn:"关闭",
       footer:"分类信息整理自原站 · 仅供学习研究，版权归原作者所有",
       grpMain:"主图", grpSub:"副图", noPreview:"NO PREVIEW", previewLabel:"预览",
       themeLight:"浅色",themeDark:"深色",themeOcean:"海洋蓝",themeForest:"森林绿",themeAmber:"暖琥珀"
@@ -428,7 +427,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
       emptyTitle:"No matching indicator", emptyTip:"Try another keyword or relax the filters",
       loadMore:"Load more", endText:"— All loaded —",
       dPlatform:"Platform", dType:"Type", dWindow:"Window", dShape:"Style",
-      dSize:"File size", dPath:"Path", download:"Download", closeBtn:"Close",
+      dSize:"File size", download:"Download", closeBtn:"Close",
       footer:"Categories from the original site · For study only · Copyright belongs to the original author",
       grpMain:"Main chart", grpSub:"Sub window", noPreview:"NO PREVIEW", previewLabel:"PREVIEW",
       themeLight:"Light",themeDark:"Dark",themeOcean:"Ocean",themeForest:"Forest",themeAmber:"Amber"
@@ -447,7 +446,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
       emptyTitle:"該当するインジケーターがありません", emptyTip:"キーワードやフィルターを変更してください",
       loadMore:"さらに表示", endText:"— すべて表示しました —",
       dPlatform:"プラットフォーム", dType:"タイプ", dWindow:"ウィンドウ", dShape:"形式",
-      dSize:"ファイルサイズ", dPath:"パス", download:"ダウンロード", closeBtn:"閉じる",
+      dSize:"ファイルサイズ", download:"ダウンロード", closeBtn:"閉じる",
       footer:"分類情報は元サイトに基づきます · 学習用 · 著作権は原作者にあります",
       grpMain:"メイン", grpSub:"サブ", noPreview:"プレビューなし", previewLabel:"プレビュー",
       themeLight:"ライト",themeDark:"ダーク",themeOcean:"オーシャン",themeForest:"フォレスト",themeAmber:"アンバー"
@@ -630,7 +629,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     document.getElementById("mwin").textContent=x.w?ct(x.w):"—";
     document.getElementById("mshape").textContent=x.s?ct(x.s):"—";
     document.getElementById("msize").textContent=(x.b/1024).toFixed(1)+" KB";
-    document.getElementById("mpath").textContent=base+x.f;
     var a=document.getElementById("mdl");
     a.href=base+x.f; a.download=x.n+"."+x.t;
     document.getElementById("modal").classList.add("show");
