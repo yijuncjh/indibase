@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>指标术语表：读懂文件名里的缩写 · indibase</title>
+<meta name="description" content="MT4 / MT5 自定义指标常见术语速查：MA、EMA、RSI、MACD、ADX、ATR、MTF、ZigZag、input、buffer、repaint、divergence 等的含义与常见误区。">
+<link rel="canonical" href="https://ezexcel.xyz/glossary.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231D6FE0'/%3E%3Cpath d='M4 17l5-5 4 4 7-7' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F4F6F9;--paper:#FFFFFF;--ink:#162232;--ink2:#526579;--ink3:#93A1B0;
+    --line:#E3E9F0;--line2:#CCD6E1;--hover:#F5F8FC;
+    --accent:#1D6FE0;--accent-soft:#EAF2FE;--teal-soft:#E7F6F3;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0D1420;--paper:#151E2D;--ink:#E9EFF7;--ink2:#A9B7C9;--ink3:#71839B;
+      --line:#26354A;--line2:#384A63;--hover:#1C283A;--accent:#5AA2FF;--accent-soft:#1A3050;
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;font-size:14px;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px;margin:0 auto;padding:40px 22px 70px}
+  .back{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--ink3);text-decoration:none;margin-bottom:26px}
+  .back:hover{color:var(--accent)}
+  header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:26px}
+  h1{font-size:24px;font-weight:800;letter-spacing:-.4px;margin-bottom:8px}
+  .sub{font-size:12px;color:var(--ink3)}
+  .lead{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:16px 18px;font-size:13px;color:var(--ink2);margin-bottom:26px}
+  .toc{background:var(--accent-soft);border-radius:8px;padding:14px 18px;margin-bottom:26px;font-size:12px}
+  .toc b{display:block;color:var(--ink);margin-bottom:6px}
+  .toc a{display:inline-block;margin:2px 12px 2px 0;color:var(--accent);text-decoration:none}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-bottom:16px}
+  h2{font-size:15px;font-weight:800;margin-bottom:12px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+  h2 .no{font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.5px}
+  h2 .alt{font-size:11px;font-weight:400;color:var(--ink3)}
+  p{font-size:13px;color:var(--ink2);margin-bottom:9px}
+  p:last-child{margin-bottom:0}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft)}
+  a:hover{border-color:var(--accent)}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink)}
+  .terms dt{font-size:13px;font-weight:800;color:var(--ink);margin-top:15px;padding-top:13px;border-top:1px solid var(--line)}
+  .terms dt:first-child{margin-top:0;padding-top:0;border-top:0}
+  .terms dt span{font-size:11px;font-weight:400;color:var(--ink3);margin-left:8px}
+  .terms dd{font-size:12.5px;color:var(--ink2);margin:5px 0 0}
+  .terms dd em{font-style:normal;color:var(--ink3)}
+  .tr{display:block;font-size:12px;color:var(--ink3);line-height:1.75;margin-top:7px;padding-left:11px;border-left:2px solid var(--line2)}
+  .callout{background:var(--teal-soft);border-radius:8px;padding:12px 15px;font-size:12px;color:var(--ink2);margin-top:14px}
+  .readmore{margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
+  .readmore h3{font-size:13px;font-weight:800;margin-bottom:9px}
+  .readmore a{display:inline-block;margin:3px 14px 3px 0;font-size:12px}
+  footer{margin-top:34px;text-align:center;font-size:11px;color:var(--ink3);line-height:2}
+  footer a{margin:0 5px;border:0}
+  @media(max-width:560px){.wrap{padding:26px 15px 50px}h1{font-size:20px}section{padding:18px 17px}}
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+  <a class="back" href="./">← 返回指标库</a>
+
+  <header>
+    <h1>指标术语表：读懂文件名里的缩写</h1>
+    <div class="sub">Indicator glossary / 用語集 · 原创编辑页 · 2026-12-09</div>
+  </header>
+
+  <div class="lead">
+    文件名往往是作者随手起的：一串缩写、一个版本号、一个自造词。看不懂名字，就很难判断这个指标该不该下载。这份术语表按「名称里常见」「参数面板里常见」「行为描述里常见」三组整理，每条只讲它是什么、看哪里、最容易误会成什么，不谈具体交易方法。
+    <span class="tr">Indicator filenames are usually informal: abbreviations, version numbers and made-up words. This short glossary groups the terms you meet in names, in the inputs dialog and in descriptions of behaviour. It explains what each one is and what it is commonly mistaken for, without discussing trading methods.</span>
+    <span class="tr">指標のファイル名は略語・版番号・造語の寄せ集めです。名前が読めないと、ダウンロードすべきか判断できません。名称・パラメータ画面・動作説明の 3 グループに分け、それぞれ「何か」「どこを見るか」「誤解されやすい点」だけをまとめました。取引手法は扱いません。</span>
+  </div>
+
+  <nav class="toc">
+    <b>本文导航</b>
+    <a href="#s1">01 名称里的缩写</a><a href="#s2">02 参数与源码里的词</a><a href="#s3">03 行为与风险词</a><a href="#s4">04 用来搜索</a>
+  </nav>
+
+  <section id="s1">
+    <h2><span class="no">01</span>名称里的缩写 <span class="alt">In filenames</span></h2>
+    <dl class="terms">
+      <dt>MA / SMA <span>Moving Average / Simple MA，移动平均线</span></dt>
+      <dd>把最近 N 根价格取平均连成线，看方向与斜率。<em>误区：周期越大越「准」，其实只是越平滑、越滞后。</em></dd>
+      <dt>EMA <span>Exponential Moving Average，指数移动平均</span></dt>
+      <dd>给近期价格更高权重，比 SMA 反应快。<em>误区：快就等于好，震荡里也更容易被反复穿越。</em></dd>
+      <dt>RSI <span>Relative Strength Index，相对强弱指标</span></dt>
+      <dd>用涨幅与跌幅之比得到 0–100 的动量读数。<em>误区：到 70 就该反手，强趋势中它能长期钝化在极值区。</em></dd>
+      <dt>MACD <span>Moving Average Convergence Divergence</span></dt>
+      <dd>快慢两条均线之差加一条信号线，柱状图是两者距离。<em>误区：金叉就是买点，震荡市里信号会频繁失真。</em></dd>
+      <dt>ADX / DMI <span>Average Directional Index，趋势强度</span></dt>
+      <dd>ADX 只衡量趋势强不强，+DI / -DI 才表示方向。<em>误区：把 ADX 当方向指标用。</em></dd>
+      <dt>ATR <span>Average True Range，平均真实波幅</span></dt>
+      <dd>统计一段时间内的真实波动范围，用来定止损宽度与仓位。<em>误区：它不含方向信息，不能判断涨跌。</em></dd>
+      <dt>MTF / HTF <span>Multi / Higher TimeFrame，多周期</span></dt>
+      <dd>把更高周期的同一指标值画到当前图表上。<em>误区：高周期那根 K 线没收盘时，数值还会随行情变化。</em></dd>
+      <dt>ZigZag <span>之字转向</span></dt>
+      <dd>按最小波动过滤噪声，只连接显著高低点。<em>误区：把最后一腿当成已确认信号，它天然会重绘。</em></dd>
+    </dl>
+    <span class="tr">MA, EMA, RSI, MACD, ADX, ATR, MTF and ZigZag cover most of the abbreviations you will see. The recurring trap is treating a lagging or repainting tool as a confirmed signal.</span>
+    <span class="tr">MA、EMA、RSI、MACD、ADX、ATR、MTF、ZigZag でファイル名の大半は読めます。共通の落とし穴は、遅行する指標やリペイントする指標を確定シグナルとして扱うことです。</span>
+  </section>
+
+  <section id="s2">
+    <h2><span class="no">02</span>参数与源码里的词 <span class="alt">In the inputs dialog</span></h2>
+    <dl class="terms">
+      <dt>input / extern / sinput <span>可调参数声明</span></dt>
+      <dd>源码头部声明、加载时能在参数对话框里改的项。MT4 常见 <code>extern</code>，MT5 用 <code>input</code> / <code>sinput</code>。本站详情页的「可调参数」就是静态统计这三类声明得到的个数。<em>误区：个数多等于功能强——有时只是把颜色也拆成了参数。</em></dd>
+      <dt>Applied Price <span>取用价格</span></dt>
+      <dd>决定用收盘价、开盘价、典型价还是加权价来计算。<em>误区：换一个取用价格，读数与信号可能明显不同，回看对比时务必固定它。</em></dd>
+      <dt>buffer <span>指标缓冲区</span></dt>
+      <dd>存放待绘制数值的数组，一个缓冲区通常对应一条线或一组柱。<em>误区：缓冲区数量不等于你看到的线条数，颜色索引还会额外占缓冲区。</em></dd>
+      <dt>prev_calculated <span>已计算根数（MQL5）</span></dt>
+      <dd><code>OnCalculate()</code> 的参数，告诉程序上一轮算到哪里，便于只重算新增 K 线。<em>误区：忽略它而每轮全量重算，历史数据一长终端就会变卡。</em></dd>
+    </dl>
+    <span class="tr">Inputs are the declarations you can change at load time; Applied Price silently changes every reading; buffers hold plotted values; prev_calculated enables incremental calculation in MQL5.</span>
+    <span class="tr">input 系は読み込み時に変更できる宣言、Applied Price は計算に使う価格、buffer は描画値の配列、prev_calculated は MQL5 の差分計算を支えます。</span>
+  </section>
+
+  <section id="s3">
+    <h2><span class="no">03</span>行为与风险词 <span class="alt">Behaviour</span></h2>
+    <dl class="terms">
+      <dt>repaint <span>重绘</span></dt>
+      <dd>已经画出的信号随新 K 线到来而改变位置或消失，常见于 ZigZag 与部分形态识别。<em>误区：截图里看起来完美，是因为截图只记录了最后一刻。判断方法是回放历史或比对旧截图。</em></dd>
+      <dt>divergence <span>背离</span></dt>
+      <dd>价格创新高而指标没创新高（或反过来），提示动能减弱。<em>误区：背离不等于反转，强趋势里可以连续出现多次背离而价格继续走。</em></dd>
+      <dt>histogram <span>直方图 / 柱</span></dt>
+      <dd>用柱子高低表示数值，常围绕零轴上下。<em>误区：柱体长短只代表差值或强度，不代表买卖方向本身。</em></dd>
+      <dt>main chart / sub-window <span>主图 / 副图</span></dt>
+      <dd>主图叠加在价格上、共用价格刻度；副图在下方独立窗口、有自己的刻度。本站把这两类作为主要筛选条件。<em>误区：把副图指标的数值直接当价格位读。</em></dd>
+    </dl>
+    <span class="tr">Repaint, divergence, histogram and the main-chart / sub-window split describe behaviour rather than formulas. Knowing which one applies prevents most misreadings of a screenshot.</span>
+    <span class="tr">repaint、divergence、histogram、主図／サブウィンドウは計算式ではなく振る舞いを表す語です。ここを押さえるとスクリーンショットの読み違えが大きく減ります。</span>
+  </section>
+
+  <section id="s4">
+    <h2><span class="no">04</span>用这些词去检索 <span class="alt">Use them as filters</span></h2>
+    <p>本站的搜索框直接匹配指标名称，所以输入 <code>RSI</code>、<code>MACD</code>、<code>MTF</code>、<code>ZigZag</code> 这类缩写，比翻分类更快；再叠加平台（MT4 / MT5）、显示窗口（主图 / 副图）与「仅看带截图」，通常几步就能缩小到几十条。点开详情后，先看「可调参数」个数、文件大小、有没有预览图和原作者，再判断要不要下载。</p>
+    <p>需要提醒的是：本站的说明文字按指标类型整理，属于类型级的通用介绍，不针对某一个文件的内部算法下结论；具体算法、默认周期与信号逻辑请以源码中的 <code>input</code> 声明、注释与版权声明为准。本站不对第三方源码做兼容性改造，也不提供金融建议。</p>
+    <div class="callout">下一步：按<a href="guide-install.html">安装与加载教程</a>把文件放进正确目录；如果同时用两个平台，先看<a href="mt4-vs-mt5.html">MT4 与 MT5 的差异</a>。版权与下架方式见<a href="notice.html">免责与版权</a>。</div>
+    <span class="tr">Search by the abbreviation, then stack platform, window and screenshot filters. The detail view shows input count, file size, preview availability and author. All descriptions on this site are type-level guidance; the source code is authoritative.</span>
+    <span class="tr">略語で検索し、プラットフォーム・ウィンドウ・画像有無を重ねて絞り込みます。詳細ではパラメータ数・サイズ・画像・作者を確認してください。本サイトの説明は類型単位の一般解説であり、正確な仕様はソースが優先です。</span>
+  </section>
+
+  <div class="readmore">
+    <h3>继续阅读</h3>
+    <a href="guide-install.html">安装与加载：从下载到出现在图表上 →</a>
+    <a href="mt4-vs-mt5.html">MT4 与 MT5：同一个指标为什么不能通用 →</a>
+    <a href="./">返回检索库，直接搜索缩写 →</a>
+  </div>
+
+  <footer>
+    <div><a href="./">指标库</a> · <a href="guide-install.html">安装教程</a> · <a href="mt4-vs-mt5.html">平台对比</a> · <a href="glossary.html">术语表</a> · <a href="notice.html">免责与版权</a> · <a href="privacy.html">隐私政策</a></div>
+    <div>© indibase · 学习研究用途的整理与索引 · 不提供金融建议</div>
+  </footer>
+</div>
+</body>
+</html>

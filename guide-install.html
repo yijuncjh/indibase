@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>安装与加载：从下载到出现在图表上 · indibase</title>
+<meta name="description" content="MT4 / MT5 自定义指标安装教程：找到数据目录、区分 .mq4 与 .mq5、编译与刷新导航器、挂载到图表，以及常见故障的排查顺序。">
+<link rel="canonical" href="https://ezexcel.xyz/guide-install.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231D6FE0'/%3E%3Cpath d='M4 17l5-5 4 4 7-7' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F4F6F9;--paper:#FFFFFF;--ink:#162232;--ink2:#526579;--ink3:#93A1B0;
+    --line:#E3E9F0;--line2:#CCD6E1;--hover:#F5F8FC;
+    --accent:#1D6FE0;--accent-soft:#EAF2FE;--teal-soft:#E7F6F3;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0D1420;--paper:#151E2D;--ink:#E9EFF7;--ink2:#A9B7C9;--ink3:#71839B;
+      --line:#26354A;--line2:#384A63;--hover:#1C283A;--accent:#5AA2FF;--accent-soft:#1A3050;
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;font-size:14px;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px;margin:0 auto;padding:40px 22px 70px}
+  .back{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--ink3);text-decoration:none;margin-bottom:26px}
+  .back:hover{color:var(--accent)}
+  header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:26px}
+  h1{font-size:24px;font-weight:800;letter-spacing:-.4px;margin-bottom:8px}
+  .sub{font-size:12px;color:var(--ink3)}
+  .lead{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:16px 18px;font-size:13px;color:var(--ink2);margin-bottom:26px}
+  .toc{background:var(--accent-soft);border-radius:8px;padding:14px 18px;margin-bottom:26px;font-size:12px}
+  .toc b{display:block;color:var(--ink);margin-bottom:6px}
+  .toc a{display:inline-block;margin:2px 12px 2px 0;color:var(--accent);text-decoration:none}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-bottom:16px}
+  h2{font-size:15px;font-weight:800;margin-bottom:12px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+  h2 .no{font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.5px}
+  h2 .alt{font-size:11px;font-weight:400;color:var(--ink3)}
+  p{font-size:13px;color:var(--ink2);margin-bottom:9px}
+  p:last-child{margin-bottom:0}
+  ul,ol{margin:8px 0 10px 20px}
+  li{font-size:13px;color:var(--ink2);margin-bottom:6px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft)}
+  a:hover{border-color:var(--accent)}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink)}
+  table{width:100%;border-collapse:collapse;margin:12px 0 6px;font-size:12px}
+  th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;color:var(--ink2)}
+  th{background:var(--hover);font-weight:800;color:var(--ink);white-space:nowrap}
+  .tr{display:block;font-size:12px;color:var(--ink3);line-height:1.75;margin-top:7px;padding-left:11px;border-left:2px solid var(--line2)}
+  .tr:first-of-type{margin-top:0}
+  .callout{background:var(--teal-soft);border-radius:8px;padding:12px 15px;font-size:12px;color:var(--ink2);margin-top:12px}
+  .readmore{margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
+  .readmore h3{font-size:13px;font-weight:800;margin-bottom:9px}
+  .readmore a{display:inline-block;margin:3px 14px 3px 0;font-size:12px}
+  footer{margin-top:34px;text-align:center;font-size:11px;color:var(--ink3);line-height:2}
+  footer a{margin:0 5px;border:0}
+  @media(max-width:560px){.wrap{padding:26px 15px 50px}h1{font-size:20px}section{padding:18px 17px}table{font-size:11px}th,td{padding:7px 6px}}
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+  <a class="back" href="./">← 返回指标库</a>
+
+  <header>
+    <h1>安装与加载：从下载到出现在图表上</h1>
+    <div class="sub">Installing custom indicators / カスタム指標の導入 · 原创编辑页 · 2026-12-09</div>
+  </header>
+
+  <div class="lead">
+    下载一个 <code>.mq4</code> 或 <code>.mq5</code> 文件，和让它真正在图表上画出东西，中间还差好几步：放错目录、用错平台、没编译、没刷新导航器，都会让指标看起来「消失了」。这篇按实际操作顺序把流程走一遍，最后给一张故障排查表。全文针对桌面版 MetaTrader，不涉及任何交易建议。
+    <span class="tr">Downloading an .mq4 or .mq5 file is not the same as seeing it on a chart. Wrong folder, wrong platform, missing compilation or a stale Navigator are the usual reasons an indicator appears to be missing. This page walks through the desktop MetaTrader workflow in order and ends with a troubleshooting table. It contains no trading advice.</span>
+    <span class="tr">.mq4 / .mq5 をダウンロードしても、チャートに表示されるまでにはいくつかの手順があります。フォルダの誤り、プラットフォームの取り違え、未コンパイル、ナビゲータ未更新が主な原因です。デスクトップ版 MetaTrader の手順を順に解説し、最後にトラブルシュート表を掲載します。取引助言は含みません。</span>
+  </div>
+
+  <nav class="toc">
+    <b>本文导航</b>
+    <a href="#s1">01 确认平台</a><a href="#s2">02 找到数据目录</a><a href="#s3">03 源码与编译</a>
+    <a href="#s4">04 挂载到图表</a><a href="#s5">05 故障排查</a><a href="#s6">06 上模拟盘前</a>
+  </nav>
+
+  <section id="s1">
+    <h2><span class="no">01</span>先确认你用的是 MT4 还是 MT5 <span class="alt">Platform first</span></h2>
+    <p>这是最容易省掉、也最费时间的一步。MT4 使用 MQL4，指标源码扩展名是 <code>.mq4</code>；MT5 使用 MQL5，源码是 <code>.mq5</code>。两者语法、缓冲区声明和绘图方式都不同，不能靠改扩展名互换。本站的每个条目都标了平台与文件类型，下载前先看清楚卡片左上角的 MT4 / MT5 标记。</p>
+    <p>还要注意同名指标：同一个名字在 MT4 和 MT5 下常常是两份独立实现，参数个数、默认值甚至算法都可能不一样。本站把它们当作两条记录分别收录，详情页里的「可调参数」数量就是区分同一名称不同实现的一个线索。</p>
+    <span class="tr">MT4 uses MQL4 (.mq4) and MT5 uses MQL5 (.mq5); renaming a file does not port it. Check the platform badge on each entry before downloading. The same indicator name often has two independent implementations with different inputs.</span>
+    <span class="tr">MT4 は MQL4（.mq4）、MT5 は MQL5（.mq5）を使用し、拡張子の書き換えでは移植できません。ダウンロード前にプラットフォーム表示を確認してください。同じ名前でも MT4 用と MT5 用で実装が異なることが多く、パラメータ数が手がかりになります。</span>
+  </section>
+
+  <section id="s2">
+    <h2><span class="no">02</span>找到终端的数据目录 <span class="alt">Open the data folder</span></h2>
+    <p>不要在「程序安装目录」里翻文件夹。正确做法是在终端菜单选择「文件 → 打开数据文件夹」（File → Open Data Folder），打开的是当前这个账户实例真正读取的目录。路径通常位于用户目录的 AppData 下，直接手输容易找错，尤其是同时装了多家经纪商终端的时候。</p>
+    <ol>
+      <li>MT4：把 <code>.mq4</code> 放到 <code>MQL4/Indicators/</code>；MT5：把 <code>.mq5</code> 放到 <code>MQL5/Indicators/</code>。</li>
+      <li>可以在 Indicators 下再建子文件夹分类，导航器里会按同样层级显示；但不要把文件放进 <code>Experts</code> 或 <code>Scripts</code>，那是 EA 与脚本的位置。</li>
+      <li>如果下载的是压缩包，先解压；本站提供的是源码文件本身，不是 <code>.ex4</code> / <code>.ex5</code> 编译产物。</li>
+    </ol>
+    <span class="tr">Use File → Open Data Folder inside the terminal rather than the program installation folder. Put .mq4 in MQL4/Indicators and .mq5 in MQL5/Indicators. Experts and Scripts folders are for EAs and scripts, not indicators.</span>
+    <span class="tr">端末の「ファイル → データフォルダを開く」から開くディレクトリを使います。.mq4 は MQL4/Indicators、.mq5 は MQL5/Indicators へ。Experts や Scripts は EA・スクリプト用です。</span>
+  </section>
+
+  <section id="s3">
+    <h2><span class="no">03</span>源码、编译与 <code>.ex4</code> <span class="alt">Source vs compiled</span></h2>
+    <p>把源码放进目录后，回到终端的「导航器」，在指标列表上右键刷新（或重启终端）。MT4 会在首次加载时自动编译 <code>.mq4</code> 并生成 <code>.ex4</code>；MT5 同理生成 <code>.ex5</code>。你也可以双击源码用 MetaEditor 打开，按 F7 主动编译一次，这样能立刻看到报错信息，比在图表上盲试快得多。</p>
+    <p>编译报错多半来自三种情况：源码是为另一个平台写的、引用了本机没有的包含文件（<code>#include</code>）、或者作者用了已废弃的旧函数。本站只做整理与索引，不修改第三方源码，也不保证每个文件都能在当前版本编译通过；遇到报错请以源码头部注释和作者说明为准。</p>
+    <div class="callout">提示：本站详情页的「可调参数」来自对 <code>input</code> / <code>extern</code> / <code>sinput</code> 声明的静态计数，只反映源码里写了多少项，不代表编译一定成功。</div>
+    <span class="tr">MetaTrader compiles source into .ex4 / .ex5 on first load; pressing F7 in MetaEditor shows errors immediately. Failures usually come from a wrong-platform source, a missing include, or deprecated functions. This site indexes third-party source and does not modify or guarantee it.</span>
+    <span class="tr">初回読み込み時に .ex4 / .ex5 が生成されます。MetaEditor の F7 でコンパイルするとエラーを即確認できます。失敗の多くは別プラットフォーム用ソース、include 不足、廃止関数が原因です。本サイトは第三者ソースを改変せず、動作を保証しません。</span>
+  </section>
+
+  <section id="s4">
+    <h2><span class="no">04</span>刷新导航器并挂到图表 <span class="alt">Attach to a chart</span></h2>
+    <p>在导航器里找到指标，双击或拖到目标图表，会弹出参数对话框。这里能改的就是源码里声明的可调参数：周期、取用价格、阈值、颜色、报警开关等。改完点确定，主图类指标会叠加在 K 线上，副图类会在下方开一个独立窗口——这正好对应本站「显示窗口」筛选里的主图 / 副图。</p>
+    <p>如果指标带报警或需要访问外部数据，注意对话框与终端「选项」里的相关权限设置；不要为了省事无条件开启所有允许项。加载后先切到较大时间周期看一眼整体表现，再切回常用周期，能更快发现它是不是只画了一小段。</p>
+    <span class="tr">Double-click or drag the indicator onto a chart; the inputs dialog exposes exactly the declared parameters. Main-chart tools overlay price, sub-window tools open a separate panel below. Review permissions before enabling alerts or external calls.</span>
+    <span class="tr">ナビゲータからダブルクリックまたはチャートへドラッグするとパラメータ画面が開きます。主チャート型は価格に重なり、サブウィンドウ型は下に独立パネルを開きます。アラートや外部呼び出しの権限は必要なものだけ有効にしてください。</span>
+  </section>
+
+  <section id="s5">
+    <h2><span class="no">05</span>常见故障排查表 <span class="alt">Troubleshooting</span></h2>
+    <table>
+      <thead><tr><th>现象</th><th>优先检查</th></tr></thead>
+      <tbody>
+        <tr><td>导航器里根本找不到</td><td>文件放错目录、放到了另一家终端的实例、扩展名不对、压缩包没解压。</td></tr>
+        <tr><td>编译报错、指标名带灰色</td><td>MQL4 / MQL5 写反、缺少 #include 文件、使用了已移除的旧函数。</td></tr>
+        <tr><td>加载后图表一片空白</td><td>指标需要更多历史 K 线；刷新图表或加载更多历史数据再看。</td></tr>
+        <tr><td>只画出一小段或箭头位置会变</td><td>可能是重绘型指标（ZigZag、部分形态识别）；参考本站术语表对 repaint 的说明。</td></tr>
+        <tr><td>改了参数没变化</td><td>确认改的是当前图表上的实例；移除后重新挂载一次最省事。</td></tr>
+        <tr><td>终端变卡</td><td>逐根 K 线全量重算的指标在大历史数据下开销高，先缩短图表历史根数。</td></tr>
+      </tbody>
+    </table>
+    <span class="tr">Most "missing indicator" reports are folder or platform mistakes. A blank chart usually means insufficient history; signals that move on the last bar usually mean the tool repaints.</span>
+    <span class="tr">「表示されない」多くはフォルダかプラットフォームの誤りです。空白なら履歴不足、最後の足でシグナルが動くならリペイント型を疑ってください。</span>
+  </section>
+
+  <section id="s6">
+    <h2><span class="no">06</span>上模拟盘之前的检查清单 <span class="alt">Before a demo run</span></h2>
+    <ul>
+      <li>记录作者与来源链接：本站从源码头部提取了 <code>#property copyright</code> / <code>link</code>，便于回溯原始出处。</li>
+      <li>记录默认参数：先看默认值下的表现，一次只改一个参数，否则无法判断是哪个改动起了作用。</li>
+      <li>确认是否重绘：用回放或历史截图比对，看信号在 K 线走完后是否移动。</li>
+      <li>确认显示窗口与形态：主图叠加、箭头信号、副图直方图各自适合回答不同问题，别混着解读。</li>
+      <li>只在模拟盘观察足够多的样本；本站不提供金融建议，也不保证任何指标的可用性、准确性或适用性。</li>
+    </ul>
+    <p>源码与截图的版权归各自作者所有，本站仅作学习研究用途的整理与索引。若你是权利人且不希望被收录，请在<a href="notice.html">免责与版权</a>页查看下架方式；关于本站对 Cookie 与第三方服务的说明见<a href="privacy.html">隐私政策</a>。</p>
+    <span class="tr">Note the author, keep the default inputs, test whether the tool repaints, and observe enough samples on a demo account. Sources and screenshots remain the property of their authors; this site is a study-oriented index, not financial advice.</span>
+    <span class="tr">作者と既定パラメータを控え、リペイントの有無を確認し、デモ口座で十分なサンプルを観察してください。ソースと画像の著作権は各作者に帰属し、本サイトは学習目的の索引で投資助言ではありません。</span>
+  </section>
+
+  <div class="readmore">
+    <h3>继续阅读</h3>
+    <a href="mt4-vs-mt5.html">MT4 与 MT5：同一个指标为什么不能通用 →</a>
+    <a href="glossary.html">指标术语表：读懂文件名里的缩写 →</a>
+    <a href="./">返回检索库，按平台筛选 →</a>
+  </div>
+
+  <footer>
+    <div><a href="./">指标库</a> · <a href="guide-install.html">安装教程</a> · <a href="mt4-vs-mt5.html">平台对比</a> · <a href="glossary.html">术语表</a> · <a href="notice.html">免责与版权</a> · <a href="privacy.html">隐私政策</a></div>
+    <div>© indibase · 学习研究用途的整理与索引 · 不提供金融建议</div>
+  </footer>
+</div>
+</body>
+</html>

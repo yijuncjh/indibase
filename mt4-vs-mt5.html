@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MT4 与 MT5：同一个指标为什么不能通用 · indibase</title>
+<meta name="description" content="MQL4 与 MQL5 在缓冲区声明、绘图属性、数组方向、时间周期与回测上的差异；哪些指标可以移植、哪些必须重写，以及下载时该看哪个扩展名。">
+<link rel="canonical" href="https://ezexcel.xyz/mt4-vs-mt5.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231D6FE0'/%3E%3Cpath d='M4 17l5-5 4 4 7-7' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F4F6F9;--paper:#FFFFFF;--ink:#162232;--ink2:#526579;--ink3:#93A1B0;
+    --line:#E3E9F0;--line2:#CCD6E1;--hover:#F5F8FC;
+    --accent:#1D6FE0;--accent-soft:#EAF2FE;--teal-soft:#E7F6F3;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0D1420;--paper:#151E2D;--ink:#E9EFF7;--ink2:#A9B7C9;--ink3:#71839B;
+      --line:#26354A;--line2:#384A63;--hover:#1C283A;--accent:#5AA2FF;--accent-soft:#1A3050;
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;font-size:14px;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px;margin:0 auto;padding:40px 22px 70px}
+  .back{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--ink3);text-decoration:none;margin-bottom:26px}
+  .back:hover{color:var(--accent)}
+  header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:26px}
+  h1{font-size:24px;font-weight:800;letter-spacing:-.4px;margin-bottom:8px}
+  .sub{font-size:12px;color:var(--ink3)}
+  .lead{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:16px 18px;font-size:13px;color:var(--ink2);margin-bottom:26px}
+  .toc{background:var(--accent-soft);border-radius:8px;padding:14px 18px;margin-bottom:26px;font-size:12px}
+  .toc b{display:block;color:var(--ink);margin-bottom:6px}
+  .toc a{display:inline-block;margin:2px 12px 2px 0;color:var(--accent);text-decoration:none}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-bottom:16px}
+  h2{font-size:15px;font-weight:800;margin-bottom:12px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+  h2 .no{font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.5px}
+  h2 .alt{font-size:11px;font-weight:400;color:var(--ink3)}
+  p{font-size:13px;color:var(--ink2);margin-bottom:9px}
+  p:last-child{margin-bottom:0}
+  ul,ol{margin:8px 0 10px 20px}
+  li{font-size:13px;color:var(--ink2);margin-bottom:6px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft)}
+  a:hover{border-color:var(--accent)}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink)}
+  table{width:100%;border-collapse:collapse;margin:12px 0 6px;font-size:12px}
+  th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;color:var(--ink2)}
+  th{background:var(--hover);font-weight:800;color:var(--ink);white-space:nowrap}
+  td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+  .tr{display:block;font-size:12px;color:var(--ink3);line-height:1.75;margin-top:7px;padding-left:11px;border-left:2px solid var(--line2)}
+  .tr:first-of-type{margin-top:0}
+  .callout{background:var(--teal-soft);border-radius:8px;padding:12px 15px;font-size:12px;color:var(--ink2);margin-top:12px}
+  .readmore{margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
+  .readmore h3{font-size:13px;font-weight:800;margin-bottom:9px}
+  .readmore a{display:inline-block;margin:3px 14px 3px 0;font-size:12px}
+  footer{margin-top:34px;text-align:center;font-size:11px;color:var(--ink3);line-height:2}
+  footer a{margin:0 5px;border:0}
+  @media(max-width:560px){.wrap{padding:26px 15px 50px}h1{font-size:20px}section{padding:18px 17px}table{font-size:11px}th,td{padding:7px 6px}}
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+  <a class="back" href="./">← 返回指标库</a>
+
+  <header>
+    <h1>MT4 与 MT5：同一个指标为什么不能通用</h1>
+    <div class="sub">MT4 vs MT5 for indicators / MT4 と MT5 の違い · 原创编辑页 · 2026-12-09</div>
+  </header>
+
+  <div class="lead">
+    很多人第一次接触自定义指标，会以为 <code>.mq4</code> 和 <code>.mq5</code> 只是同一个文件的两种后缀。实际上它们背后是两门不同的语言、两套绘图接口和两种数据处理方式。本站把 MT4 与 MT5 分开收录，就是为了不让人下载到装不上的那一份。这篇讲清楚差在哪里，以及哪些改动是「翻译」、哪些是「重写」。
+    <span class="tr">The .mq4 and .mq5 extensions are not two names for one file. They imply different languages, different plotting APIs and different data handling. This site indexes MT4 and MT5 separately so you never download a file that cannot load. This page explains what can be translated and what has to be rewritten.</span>
+    <span class="tr">.mq4 と .mq5 は同じファイルの別名ではありません。言語、描画 API、データ処理が異なります。本サイトが MT4 と MT5 を分けて収録しているのは、読み込めないファイルをダウンロードさせないためです。翻訳で済む部分と書き直しが必要な部分を整理します。</span>
+  </div>
+
+  <nav class="toc">
+    <b>本文导航</b>
+    <a href="#s1">01 结论先行</a><a href="#s2">02 差异对照表</a><a href="#s3">03 缓冲区与绘图</a>
+    <a href="#s4">04 数组与周期</a><a href="#s5">05 移植还是重写</a><a href="#s6">06 常见误解</a>
+  </nav>
+
+  <section id="s1">
+    <h2><span class="no">01</span>结论先行 <span class="alt">The short answer</span></h2>
+    <p>扩展名不是形式，而是编译器选哪套语法的开关。MT4 的编译器读 MQL4，MT5 的编译器读 MQL5。把 <code>foo.mq4</code> 改名成 <code>foo.mq5</code>，得到的只是一份会在 MetaEditor 里报错的文件；反过来也一样。本站详情页的「类型」字段显示 MQ4 / MQ5，「平台」字段显示 MT4 / MT5，两者应该一致，这是下载前最省事的一次核对。</p>
+    <p>更麻烦的是同名不同实现：很多经典指标在两代平台上都各有一份源码，名字一样，但缓冲区数量、参数名、默认值和信号逻辑未必相同。本站按「平台 + 文件类型 + 名称」去重，把它们保留为独立条目，详情页里的可调参数个数就能看出差别。</p>
+    <span class="tr">The extension tells the compiler which language to parse. Renaming does not port anything. Check that the platform and file type agree before downloading; the same indicator name often hides two independent implementations with different inputs.</span>
+    <span class="tr">拡張子はどの言語としてコンパイルするかを決める指定です。名前の書き換えでは移植できません。ダウンロード前にプラットフォームとファイル種別の一致を確認してください。同名でも実装が別で、パラメータ数が異なることがよくあります。</span>
+  </section>
+
+  <section id="s2">
+    <h2><span class="no">02</span>差异对照表 <span class="alt">Side by side</span></h2>
+    <table>
+      <thead><tr><th>方面</th><th>MT4 / MQL4</th><th>MT5 / MQL5</th></tr></thead>
+      <tbody>
+        <tr><td>源码 / 产物</td><td><code>.mq4</code> → <code>.ex4</code></td><td><code>.mq5</code> → <code>.ex5</code></td></tr>
+        <tr><td>指标目录</td><td><code>MQL4/Indicators</code></td><td><code>MQL5/Indicators</code></td></tr>
+        <tr><td>缓冲区</td><td><code>IndicatorBuffers()</code> + <code>SetIndexBuffer()</code>，索引用数字</td><td><code>SetIndexBuffer()</code> 区分数据 / 颜色缓冲区，配合 <code>#property indicator_buffers</code></td></tr>
+        <tr><td>绘图声明</td><td><code>SetIndexStyle()</code>、<code>SetIndexDrawBegin()</code> 在 OnInit 里逐个设置</td><td><code>#property indicator_plots</code> / <code>indicator_typeN</code> + <code>PlotIndexSetInteger()</code></td></tr>
+        <tr><td>参数声明</td><td><code>extern</code> 或 <code>input</code></td><td><code>input</code>、<code>sinput</code>，类型与分组更严格</td></tr>
+        <tr><td>可用周期</td><td>固定的 9 个标准周期</td><td>更多内置周期，且可自定义</td></tr>
+        <tr><td>订单 / 持仓</td><td>订单为中心，逐单管理</td><td>持仓为中心，净持仓模式，另有深度行情</td></tr>
+        <tr><td>回测与数组</td><td>常用 <code>Bars</code>、<code>IndicatorCounted()</code></td><td><code>OnCalculate(rates_total, prev_calculated, ...)</code>，强调增量计算</td></tr>
+      </tbody>
+    </table>
+    <span class="tr">The biggest practical gaps are buffer declaration, plot properties, stricter input types, and the OnCalculate incremental-calculation model.</span>
+    <span class="tr">実務で効く差は、バッファ宣言、プロット属性、入力型の厳格化、OnCalculate による差分計算モデルです。</span>
+  </section>
+
+  <section id="s3">
+    <h2><span class="no">03</span>缓冲区与绘图声明 <span class="alt">Buffers and plots</span></h2>
+    <p>这是移植时改动最集中的地方。MQL4 习惯在初始化里用 <code>SetIndexStyle()</code> 给第 0、1、2 号缓冲区分别指定线型、颜色与粗细；MQL5 改成先在文件头用 <code>#property</code> 声明有几个 plot、各自是什么类型（线、柱、箭头、填充），再用 <code>PlotIndexSetInteger()</code> 补细节，缓冲区还要显式区分「数据」和「颜色索引」两类用途。</p>
+    <p>所以一个画三条线加一组箭头的 MQL4 指标，搬到 MQL5 时往往不是改几行，而是要把整套绘图配置重新组织一遍。反过来，只画一条简单均线的指标，移植成本就低得多。本站的「绘制形态」筛选（线 / 柱 / 点 / 文字）能帮你先判断复杂度：形态越单一，越可能找到现成的对应版本。</p>
+    <span class="tr">MQL4 configures each buffer inside OnInit; MQL5 declares plot types in #property and separates data buffers from colour buffers. A three-line-plus-arrows indicator needs a real rewrite, while a single moving average is a much smaller job.</span>
+    <span class="tr">MQL4 は OnInit でバッファごとに設定し、MQL5 は #property でプロットを宣言してデータ用と色用のバッファを分けます。複数線と矢印を持つ指標は大幅な書き直しが必要で、単純な移動平均なら比較的軽い作業です。</span>
+  </section>
+
+  <section id="s4">
+    <h2><span class="no">04</span>数组方向与增量计算 <span class="alt">Series direction</span></h2>
+    <p>第二个隐形坑是数据排列方向。两代平台都允许时间序列数组以「最新一根在 0 号下标」的方式访问，但默认值和推荐做法不同，MQL5 里更强调显式调用 <code>ArraySetAsSeries()</code>。移植时如果只是把函数名替换掉、没统一数组方向，指标可能画出来却是倒的，或者只在最后几根 K 线上出错。</p>
+    <p>计算入口也不同：MQL5 的 <code>OnCalculate()</code> 明确给出 <code>rates_total</code> 与 <code>prev_calculated</code>，鼓励只重算新增的 K 线；老代码常从头到尾全量循环。这不只是风格问题——历史数据很长时，全量重算会让终端明显变卡，这也是安装教程里「终端变卡」一栏的成因之一。</p>
+    <span class="tr">Series direction must be set explicitly when porting, otherwise plots can be reversed or wrong only on recent bars. OnCalculate also pushes MQL5 code towards incremental recalculation, which matters a lot on charts with long history.</span>
+    <span class="tr">配列の向きを明示しないと描画が逆になったり新しい足だけ誤ります。OnCalculate は差分計算を前提とするため、履歴が長いチャートでは全量再計算の有無が体感速度を左右します。</span>
+  </section>
+
+  <section id="s5">
+    <h2><span class="no">05</span>哪些能移植，哪些必须重写 <span class="alt">Port or rewrite</span></h2>
+    <ul>
+      <li><b>容易移植：</b>单条均线、单窗口振荡线、纯数学计算且不用订单函数的指标。主要工作是换声明、统一数组方向、补 <code>OnCalculate</code> 签名。</li>
+      <li><b>中等工作量：</b>多缓冲区、带颜色索引、带箭头或直方图的指标。绘图配置要按 MQL5 的 plot 模型重排，并逐个核对缓冲区用途。</li>
+      <li><b>基本要重写：</b>读订单 / 持仓、调用交易函数、依赖 MT4 特定常量或旧版包含文件的程序；两代平台的订单模型本身不同。</li>
+      <li><b>不建议自己改：</b>来源不明、带加密或依赖外部 DLL 的文件。遇到编译报错，优先找同平台的现成版本，本站可以用平台与名称一起筛选。</li>
+    </ul>
+    <div class="callout">本站不对第三方源码做兼容性改造，也不承诺某个条目能在你的终端版本上编译通过。所有算法、参数与信号逻辑请以源码本身及其版权声明为准。</div>
+    <span class="tr">Single-line maths-only tools port easily; multi-buffer tools need plot rework; anything touching orders or legacy includes is effectively a rewrite. This site does not modify third-party source or guarantee compilation.</span>
+    <span class="tr">単純な計算だけの指標は移植しやすく、複数バッファはプロット再構成、注文・旧 include 依存は事実上の書き直しです。本サイトは第三者ソースを改変せず、コンパイルを保証しません。</span>
+  </section>
+
+  <section id="s6">
+    <h2><span class="no">06</span>几个常见误解 <span class="alt">Common misconceptions</span></h2>
+    <p><b>「MQL5 是 MQL4 的升级版，应该向下兼容。」</b>不是。它是另一门语言，语法更严格，很多旧写法直接不认识。<b>「把 .ex4 复制到 MT5 也能跑。」</b>不能，编译产物同样绑定平台。<b>「名字一样就是同一个指标。」</b>在本站里，同名但平台不同的两条记录是两份独立源码，可调参数个数往往不同，这正是详情里展示该字段的原因。</p>
+    <p>如果你只是想尽快用起来，最稳的路径是：先按平台筛选，再看窗口与形态，最后点开详情核对原作者、参数个数与预览截图，然后照<a href="guide-install.html">安装与加载教程</a>走一遍。遇到看不懂的缩写，翻<a href="glossary.html">术语表</a>。源码与截图的版权归各自作者所有，本站仅作学习研究用途的整理与索引，详见<a href="notice.html">免责与版权</a>与<a href="privacy.html">隐私政策</a>。</p>
+    <span class="tr">MQL5 is not backward-compatible with MQL4, compiled binaries are platform-bound, and identical names do not mean identical implementations. Filter by platform first, then check window, drawing style, author and input count.</span>
+    <span class="tr">MQL5 に MQL4 の下位互換はなく、コンパイル済みファイルもプラットフォームに紐付きます。同名でも実装は別です。まずプラットフォームで絞り、ウィンドウ・描画形態・作者・パラメータ数を確認してください。</span>
+  </section>
+
+  <div class="readmore">
+    <h3>继续阅读</h3>
+    <a href="guide-install.html">安装与加载：从下载到出现在图表上 →</a>
+    <a href="glossary.html">指标术语表：读懂文件名里的缩写 →</a>
+    <a href="./">返回检索库，按 MT4 / MT5 筛选 →</a>
+  </div>
+
+  <footer>
+    <div><a href="./">指标库</a> · <a href="guide-install.html">安装教程</a> · <a href="mt4-vs-mt5.html">平台对比</a> · <a href="glossary.html">术语表</a> · <a href="notice.html">免责与版权</a> · <a href="privacy.html">隐私政策</a></div>
+    <div>© indibase · 学习研究用途的整理与索引 · 不提供金融建议</div>
+  </footer>
+</div>
+</body>
+</html>

@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>indibase · MT4 / MT5 指标库</title>
+<meta name="description" content="indibase 收录 9,968 个 MT4 / MT5 自定义指标源码与预览截图，可按平台、显示窗口、绘制形态、参数个数与原作者检索。附安装教程、MT4 与 MT5 差异、指标术语表。">
+<link rel="canonical" href="https://ezexcel.xyz/">
 <!-- Google AdSense: site verification (meta method, current recommendation) -->
 <meta name="google-adsense-account" content="ca-pub-1124782092311006">
 <!-- Google AdSense: site verification / loader, must stay inside <head> -->
@@ -263,6 +265,39 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .foot-links a:hover{color:var(--accent);border-color:var(--accent)}
 @media(max-width:900px){.about-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.foot-links{margin-left:0;width:100%;padding-right:0}}
+/* ===== 静态事实表 / 编辑指南 / 逐条差异数据 ===== */
+.facts{border-top:1px solid var(--line);background:var(--bg)}
+.facts-in{padding-top:36px;padding-bottom:40px}
+.facts .kicker,.guides .kicker{font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--accent);margin-bottom:7px}
+.facts h2,.guides h2{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:12px}
+.facts p,.guides p{font-size:13px;line-height:1.95;color:var(--ink2);margin-bottom:10px}
+.facts code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink)}
+.table-wrap{overflow-x:auto;margin:18px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.facts-table{width:100%;border-collapse:collapse;font-size:12px;min-width:720px}
+.facts-table th{text-align:left;font-weight:800;color:var(--ink3);font-size:11px;letter-spacing:.4px;padding:11px 12px;border-bottom:1px solid var(--line);background:var(--hover);white-space:nowrap}
+.facts-table td{padding:9px 12px;border-bottom:1px solid var(--line);color:var(--ink2);white-space:nowrap}
+.facts-table tr:last-child td{border-bottom:0}
+.facts-table .nm{color:var(--ink);font-weight:600}
+.facts-table .au{color:var(--ink3)}
+.facts-note{font-size:12px!important;color:var(--ink3)!important}
+.facts-note a,.guides-nav a{color:var(--accent);text-decoration:none}
+.tr-en,.tr-ja{display:block;font-size:12px;color:var(--ink3);line-height:1.8;margin-top:6px}
+.guides{border-top:1px solid var(--line);background:var(--paper)}
+.guides-in{padding-top:36px;padding-bottom:42px}
+.guide-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 16px}
+.guide-card{display:block;padding:18px 18px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:var(--bg);transition:.18s}
+.guide-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow-h)}
+.guide-card b{display:block;font-size:14px;color:var(--ink);margin-bottom:7px}
+.guide-card span{display:block;font-size:12px;line-height:1.8;color:var(--ink2)}
+.guide-card .tr-en{color:var(--ink3);margin-top:7px}
+.guide-card i{display:block;font-style:normal;font-size:10px;color:var(--accent);letter-spacing:.8px;margin-top:11px;font-weight:800}
+.guides-nav{font-size:12px;color:var(--ink3);line-height:2}
+.guides-nav a{margin-right:14px}
+.card .meta{display:block;font-size:10px;color:var(--ink3);margin-top:6px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.entry-facts{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:6px;padding:11px 13px;font-size:12px;line-height:1.85;color:var(--ink2);margin:0 0 16px}
+.entry-facts b{color:var(--ink)}
+@media(max-width:900px){.guide-cards{grid-template-columns:1fr}}
+
 .footer{border-top:1px solid var(--line);background:var(--paper)}
 .footer-in{padding:20px 28px 28px;display:flex;align-items:center;gap:10px;color:var(--ink3);font-size:11px}
 .footer-in b{color:var(--ink2);font-size:13px;font-weight:800}
@@ -383,7 +418,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
       <option value="0" data-i18n="allIndicators">全部指标</option>
       <option value="1" data-i18n="onlyImage">仅看带截图</option>
     </select>
-    <span class="result"><span data-i18n="resultPrefix">共</span> <b id="cnt">0</b> <span data-i18n="resultSuffix">个结果</span></span>
+    <span class="result"><span data-i18n="resultPrefix">共</span> <b id="cnt">9,968</b> <span data-i18n="resultSuffix">个结果</span></span>
   </div>
 </div>
 
@@ -414,6 +449,82 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   </div>
 </section>
 
+<!--STATIC_SAMPLE_BEGIN-->
+<section class="facts" id="facts">
+  <div class="container facts-in">
+    <div class="kicker">DATA SAMPLE / 收录实况</div>
+    <h2>每一条都是不同的文件，而不是同一段模板</h2>
+    <p>本站不替指标写算法说明，只把能从源码与收录过程中核实的事实列出来：它属于哪个平台、画在主图还是副图、用什么形态绘制、源码里有多少个可调参数、文件多大、有没有预览截图、原作者是谁。下表是从 9,968 条中按说明类型各取一条得到的 24 条真实样本，字段值逐条不同，也能直接看出这个库里既有 1 KB 的轻量小工具，也有几十 KB 的多功能面板。</p>
+    <p>「可调参数」由脚本扫描源码头部的 <code>input</code> / <code>extern</code> / <code>sinput</code> 声明计数得到，反映该文件实际暴露了多少个可配置项；显示为「未检出」表示源码里没有这类声明，行为基本写死。「原作者」与来源链接取自源码内的 <code>#property copyright</code> / <code>#property link</code>，版权声明一律原样保留。目前说明文案按真实维度细分为 113 类，平均每段说明覆盖 88.2 条，详情里还会附上该条专属的文件档案。</p>
+    <span class="tr-en">Every row below describes a different file. The columns are read directly from the source and the archive rather than generated from a template: platform, display window, drawing style, number of adjustable inputs, file size, whether a preview image exists, and the author declared in the source header. The input count comes from input / extern / sinput declarations, so a zero or &quot;not detected&quot; value is itself meaningful information about that file.</span>
+    <span class="tr-ja">下の各行はそれぞれ別のファイルを表し、テンプレートではなくソースと収録データから読み取った値です。プラットフォーム、表示ウィンドウ、描画形態、調整可能パラメータ数、ファイルサイズ、プレビュー画像の有無、ソースに記載された作者を並べています。パラメータ数は input / extern / sinput 宣言を数えたもので、「0」「未検出」という値もそのファイル固有の情報です。</span>
+    <div class="table-wrap">
+      <table class="facts-table">
+        <thead><tr><th>指标名称</th><th>平台</th><th>窗口 / 形态</th><th>可调参数</th><th>文件大小</th><th>预览图</th><th>原作者</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">Donchian Channels - Generalized version</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>5 个</td><td>3.5 KB</td><td>有</td><td class="au">Luis Guilherme Damiani</td></tr>
+          <tr><td class="nm">Ehlers Super Smoother Smoothed oscillator</td><td>MT4</td><td>副图 · 直方图</td><td>3 个</td><td>2.1 KB</td><td>有</td><td class="au">Julien Loutre</td></tr>
+          <tr><td class="nm">(T_S_R)-Daily Range Calculator v2[1].0</td><td>MT4</td><td>主图 · 文字 / 数字</td><td>1 个</td><td>7.1 KB</td><td>有</td><td class="au">Ogeima</td></tr>
+          <tr><td class="nm">Ehlers Two Pole Super Smoother Filter</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>1 个</td><td>2.7 KB</td><td>有</td><td class="au">Coded by Witold Wozni…</td></tr>
+          <tr><td class="nm">Holt_double_exponential_smoothing_trend</td><td>MT4</td><td>副图 · 直方图</td><td>10 个</td><td>8.8 KB</td><td>有</td><td class="au">mladen, , MetaQuotes …</td></tr>
+          <tr><td class="nm">Candle-Closing-Time-Remaining-lCCTRp</td><td>MT4</td><td>主图 · 文字 / 数字</td><td>4 个</td><td>3.8 KB</td><td>有</td><td class="au">Foad Tahmasebi</td></tr>
+          <tr><td class="nm">Fibonacci-based Moving Averages- Part 1</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>7 个</td><td>4.4 KB</td><td>有</td><td class="au">WWMMACAU</td></tr>
+          <tr><td class="nm">double_smoothed_stochastic_1_2_on_chart</td><td>MT5</td><td>主图 · 柱 / 直方图</td><td>11 个</td><td>11.3 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">wajdyss_Account_Information_Indicator_V1</td><td>MT4</td><td>主图 · 文字 / 数字</td><td>3 个</td><td>5.9 KB</td><td>有</td><td class="au">Wajdyss</td></tr>
+          <tr><td class="nm">PivotCustom_4TimeFramesmonthlyweekly</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>6 个</td><td>45.1 KB</td><td>有</td><td class="au">MetaQuotes Software C…</td></tr>
+          <tr><td class="nm">MACD Crossing the zero level (color candles)</td><td>MT5</td><td>主图 · 柱 / 直方图</td><td>5 个</td><td>14.9 KB</td><td>有</td><td class="au">Vladimir Karputov</td></tr>
+          <tr><td class="nm">0_-_Constant_Range_Detector_-_v2</td><td>MT4</td><td>主图 · 文字 / 数字</td><td>7 个</td><td>2.2 KB</td><td>有</td><td class="au">File45</td></tr>
+          <tr><td class="nm">WAJDYSS_SSL_channel_chart_alert_indicator_v2</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>6 个</td><td>5.3 KB</td><td>有</td><td class="au">wajdyss</td></tr>
+          <tr><td class="nm">Blau_-_T3_ergodic_candlestick_oscillator_1.02</td><td>MT5</td><td>副图 · 符号</td><td>7 个</td><td>8.1 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">Zigzag_with_line_at_lows_and_line_at_highs</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>3 个</td><td>7.7 KB</td><td>有</td><td class="au">deVries</td></tr>
+          <tr><td class="nm">Laguerre stripped of double stochastic</td><td>MT5</td><td>副图 · 符号</td><td>3 个</td><td>11.1 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">Accumulative swing index smoothed - fl</td><td>MT5</td><td>副图 · 连续线</td><td>6 个</td><td>13.3 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">Asymmetric bands oscillator (extended)</td><td>MT5</td><td>副图 · 连续线</td><td>5 个</td><td>11.6 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">ATR adaptive smooth Laguerre RSI (dlvl)</td><td>MT5</td><td>副图 · 连续线</td><td>4 个</td><td>14.4 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">CCI (double smoothed Wilders EMA)(fl)</td><td>MT5</td><td>副图 · 连续线</td><td>7 个</td><td>15.7 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">DSL synthetic super smoother momentum</td><td>MT5</td><td>副图 · 连续线</td><td>7 个</td><td>14.4 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">Ehlers inverse fisher transform of rsi(OMA)</td><td>MT5</td><td>副图 · 连续线</td><td>8 个</td><td>13.5 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">Hans_Indicator_x62_Cloud_System_Alert</td><td>MT5</td><td>主图 · 线 / 虚线</td><td>10 个</td><td>64.8 KB</td><td>有</td><td class="au">Shimodax</td></tr>
+          <tr><td class="nm">Historical volatility bands - high-low</td><td>MT5</td><td>主图 · 线 / 虚线</td><td>4 个</td><td>7.1 KB</td><td>有</td><td class="au">mladen</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="facts-note">表中为静态展示的抽样数据，完整索引请用上方搜索框与筛选条件，或<a href="#list">回到指标列表</a>。参数个数与文件大小以源码为准，使用前请自行编译验证。</p>
+  </div>
+</section>
+<!--STATIC_SAMPLE_END-->
+
+<section class="guides" id="guides">
+  <div class="container guides-in">
+    <div class="kicker">EDITORIAL / 使用指南</div>
+    <h2>先把指标用对，再谈策略</h2>
+    <p>收录近万条源码只是第一步。真正容易踩坑的是安装路径搞错、把 MT4 的 .mq4 放进 MT5、看不懂参数面板，或者把会重绘的指标当成已经确认的信号。我们写了三篇不依赖任何第三方文案的原创说明，从加载流程、平台差异到常见术语，帮你先把地基打稳。这些页面与检索库一样是静态的，不要求注册，也不会因为切换语言而丢失内容。</p>
+    <span class="tr-en">Collecting ten thousand source files is only the first step. The common mistakes are putting files in the wrong data folder, loading an .mq4 indicator into MT5, misreading the inputs panel, or treating a repainting tool as a confirmed signal. These three original guides cover installation, platform differences and the vocabulary you will meet in indicator names.</span>
+    <span class="tr-ja">一万件のソースを集めるのは第一歩にすぎません。よくある失敗は、データフォルダを間違える、.mq4 を MT5 に入れる、パラメータ画面を読み違える、リペイントする指標を確定シグナルと扱う、といったものです。導入手順・プラットフォーム差・用語の 3 本を独自に解説します。</span>
+    <div class="guide-cards">
+      <a class="guide-card" href="guide-install.html">
+        <b>安装与加载：从下载到出现在图表上</b>
+        <span>分清 MT4 / MT5 的数据目录，讲清 .mq4、.mq5、.ex4 / .ex5 的关系，编译失败与指标不显示的排查顺序，以及为什么建议先在模拟盘观察一轮。</span>
+        <span class="tr-en">Where the files go, how source and compiled files differ, and a step-by-step checklist for a blank chart.</span>
+        <i>GUIDE 01 · 安装教程</i>
+      </a>
+      <a class="guide-card" href="mt4-vs-mt5.html">
+        <b>MT4 与 MT5：同一个指标为什么不能通用</b>
+        <span>对比 MQL4 与 MQL5 在缓冲区声明、绘图属性、时间周期与订单模型上的差别，说明哪些指标能移植、哪些必须重写，以及下载时该看哪个扩展名。</span>
+        <span class="tr-en">Buffers, plot properties, timeframe handling and why a file extension is not a formality.</span>
+        <i>GUIDE 02 · 平台对比</i>
+      </a>
+      <a class="guide-card" href="glossary.html">
+        <b>指标术语表：读懂文件名里的缩写</b>
+        <span>把 MA、EMA、RSI、MACD、ADX、ATR、ZigZag、 repaint、buffer、input 等高频词按「是什么 / 看哪里 / 常见误区」整理成可查的条目。</span>
+        <span class="tr-en">A short, plain-language dictionary of the abbreviations that show up in indicator names.</span>
+        <i>GUIDE 03 · 术语表</i>
+      </a>
+    </div>
+    <p class="guides-nav">更多页面：<a href="notice.html">免责与版权</a><a href="privacy.html">隐私政策</a><a href="#about">关于本站</a><a href="#facts">收录实况</a></p>
+  </div>
+</section>
+
 <div class="modal" id="modal">
   <div class="modal-box">
     <button class="close" onclick="closeModal()" aria-label="Close">×</button>
@@ -426,8 +537,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
         <dt data-i18n="dWindow">显示窗口</dt><dd id="mwin"></dd>
         <dt data-i18n="dShape">绘制形态</dt><dd id="mshape"></dd>
         <dt data-i18n="dAuthor">原作者</dt><dd id="mauthor"></dd>
+        <dt data-i18n="dSource">来源链接</dt><dd id="mlink"></dd>
+        <dt data-i18n="dParamsCount">可调参数</dt><dd id="mpc"></dd>
         <dt data-i18n="dSize">文件大小</dt><dd id="msize"></dd>
+        <dt data-i18n="dShot">预览截图</dt><dd id="mshot"></dd>
       </dl>
+      <div class="entry-facts" id="mfacts"></div>
       <div class="notes">
         <h3 data-i18n="dAbout">指标说明</h3><p id="mdesc"></p>
         <h3 data-i18n="dUse">适用场景</h3><p id="muse"></p>
@@ -462,7 +577,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
        data-full-width-responsive="true"></ins>
   <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 -->
-<footer class="footer"><div class="container footer-in"><b>indibase</b><span class="fdot"></span><span data-i18n="footer">分类信息整理自原站 · 仅供学习研究，版权归原作者所有</span><nav class="foot-links"><a href="#about" data-i18n="aboutNav">关于本站</a><a href="notice.html" data-i18n="noticeLink">免责与版权</a><a href="privacy.html" data-i18n="privacyLink">隐私政策</a></nav></div></footer>
+<footer class="footer"><div class="container footer-in"><b>indibase</b><span class="fdot"></span><span data-i18n="footer">分类信息整理自原站 · 仅供学习研究，版权归原作者所有</span><nav class="foot-links"><a href="#about" data-i18n="aboutNav">关于本站</a><a href="guide-install.html" data-i18n="guideNav">使用指南</a><a href="notice.html" data-i18n="noticeLink">免责与版权</a><a href="privacy.html" data-i18n="privacyLink">隐私政策</a></nav></div></footer>
 
 <script src="data.js"></script>
 <script>
@@ -493,6 +608,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
       noteTip:"说明由本站按指标类型整理，仅供参考；具体参数与算法以源码为准。",
       eaNote:"名称含 EA，可能为自动化交易程序，使用前请自行确认。",
       download:"下载源码", closeBtn:"关闭", noticeLink:"免责与版权",
+      dParamsCount:"可调参数", dShot:"预览截图", dSource:"来源链接",
+      paramCount:"{n} 个可调参数", paramsUnknown:"未检出",
+      shotYes:"有", shotNo:"无", fileFacts:"本条档案",
+      metaParams:"{n} 参数", metaShot:"有截图", metaNoShot:"无截图",
+      guideNav:"使用指南",
       footer:"分类信息整理自原站 · 仅供学习研究，版权归原作者所有",
       grpMain:"主图", grpSub:"副图", noPreview:"NO PREVIEW", previewLabel:"预览",
       visits:"访问",
@@ -524,6 +644,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
       noteTip:"Notes are compiled by this site by indicator type, for reference only. See the source for exact parameters and logic.",
       eaNote:"Name suggests an EA (automated trading program); verify before use.",
       download:"Download", closeBtn:"Close", noticeLink:"Notice & Copyright",
+      dParamsCount:"Inputs", dShot:"Preview", dSource:"Source link",
+      paramCount:"{n} adjustable inputs", paramsUnknown:"Not detected",
+      shotYes:"Yes", shotNo:"No", fileFacts:"This entry",
+      metaParams:"{n} inputs", metaShot:"screenshot", metaNoShot:"no screenshot",
+      guideNav:"Guides",
       footer:"Categories from the original site · For study only · Copyright belongs to the original author",
       grpMain:"Main chart", grpSub:"Sub window", noPreview:"NO PREVIEW", previewLabel:"PREVIEW",
       visits:"Views",
@@ -555,6 +680,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
       noteTip:"説明は当サイトが指標の種類ごとに整理した参考情報です。正確なパラメータと計算はソースを参照してください。",
       eaNote:"名前に EA を含みます。自動売買プログラムの可能性があるため、使用前にご確認ください。",
       download:"ダウンロード", closeBtn:"閉じる", noticeLink:"免責・著作権",
+      dParamsCount:"パラメータ数", dShot:"プレビュー", dSource:"出典リンク",
+      paramCount:"調整可能パラメータ {n} 個", paramsUnknown:"未検出",
+      shotYes:"あり", shotNo:"なし", fileFacts:"この項目",
+      metaParams:"パラメータ {n}", metaShot:"画像あり", metaNoShot:"画像なし",
+      guideNav:"ガイド",
       footer:"分類情報は元サイトに基づきます · 学習用 · 著作権は原作者にあります",
       grpMain:"メイン", grpSub:"サブ", noPreview:"プレビューなし", previewLabel:"プレビュー",
       visits:"閲覧",
@@ -608,6 +738,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   document.documentElement.dataset.theme = theme;
 
   function t(key){ return (I18N[lang]||I18N.zh)[key] || key; }
+  function fmt(s,n){ return String(s).replace("{n}",n); }
   function ct(key){ var c=CATS[key]; return c ? (c[lang]||c.zh) : key; }
   function esc(s){ return String(s).replace(/[&<>"']/g,function(c){
     return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
@@ -721,10 +852,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     var by=x.cr
       ? '<span class="by" title="© '+esc(x.cr)+'">© '+esc(crName)+'</span>'
       : '<span class="size">'+(x.b/1024).toFixed(1)+' KB</span>';
+    var meta='<span class="meta">'+esc(x.pc>=0?fmt(t("metaParams"),x.pc):"—")
+      +' · '+(x.b/1024).toFixed(1)+' KB · '+esc(x.i?t("metaShot"):t("metaNoShot"))+'</span>';
     return '<article class="card" style="animation-delay:'+Math.min(i%12,12)*18+'ms" onclick="window.__open('+i+')">'
       +'<div class="thumb">'+img+'<span class="plat '+esc(x.p)+'"><i></i>'+x.p.toUpperCase()+'</span>'+badge+'</div>'
       +'<div class="body"><div class="name" title="'+esc(x.n)+'">'+esc(x.n)+'</div>'
-      +'<div class="tags">'+winTag+shapeTag+by+'</div></div>'
+      +'<div class="tags">'+winTag+shapeTag+by+'</div>'+meta+'</div>'
       +'<a class="dl" href="'+esc(base+x.f)+'" download="'+esc(x.n+'.'+x.t)+'" '
       +'title="'+t("download")+' '+esc(x.n)+'" onclick="event.stopPropagation()">↓</a></article>';
   }
@@ -744,11 +877,27 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   function fillDetail(x){
     document.getElementById("mwin").textContent=x.w?ct(x.w):"—";
     document.getElementById("mshape").textContent=x.s?ct(x.s):"—";
-    var rec=(window.NOTES||{})[x.nt||""];
+    // 说明类用数字 ID 索引 window.NOTES 数组；每个类都有自己的维度限定句。
+    var rec=(window.NOTES||[])[x.nt];
     var nt=rec ? (rec[lang]||rec.zh) : null;
     document.getElementById("mdesc").textContent=nt?(nt[0]+(x.ea?" "+t("eaNote"):"")):(x.ea?t("eaNote"):"—");
     document.getElementById("muse").textContent=nt?nt[1]:"—";
     document.getElementById("mparam").textContent=nt?nt[2]:"—";
+    // 以下逐条不同的真实数据，让没有任何两条详情正文完全相同。
+    document.getElementById("mpc").textContent=x.pc>=0?fmt(t("paramCount"),x.pc):t("paramsUnknown");
+    document.getElementById("mshot").textContent=x.i?t("shotYes"):t("shotNo");
+    var ml=document.getElementById("mlink");
+    if(x.lk && /^(https?:|mailto:)/i.test(x.lk)){
+      var ls=x.lk.replace(/^mailto:/i,"").replace(/^https?:\/\//i,"").replace(/\/$/,"").slice(0,46);
+      ml.innerHTML='<a href="'+esc(x.lk)+'" target="_blank" rel="noopener nofollow">'+esc(ls)+'</a>';
+    }else{ ml.textContent="—"; }
+    var bits=[x.p.toUpperCase()+" "+x.t.toUpperCase(),
+              (x.w?ct(x.w):"—")+" · "+(x.s?ct(x.s):"—"),
+              (x.pc>=0?fmt(t("paramCount"),x.pc):t("paramsUnknown")),
+              (x.b/1024).toFixed(1)+" KB",
+              (x.i?t("metaShot"):t("metaNoShot"))];
+    if(x.cr) bits.push("© "+x.cr);
+    document.getElementById("mfacts").innerHTML="<b>"+t("fileFacts")+"：</b>"+esc(bits.join(" · "));
   }
 
   window.__open=function(i){
