@@ -238,9 +238,16 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .footer-in{padding:20px 28px 28px;display:flex;align-items:center;gap:10px;color:var(--ink3);font-size:11px}
 .footer-in b{color:var(--ink2);font-size:13px;font-weight:800}
 .footer-in .fdot{width:5px;height:5px;border-radius:50%;background:var(--accent)}
-.totop{position:fixed;right:22px;bottom:22px;width:38px;height:38px;border-radius:9px;border:1px solid var(--line2);
+.totop{position:fixed;right:22px;bottom:72px;width:38px;height:38px;border-radius:9px;border:1px solid var(--line2);
   background:var(--paper);color:var(--accent);font-size:16px;cursor:pointer;display:none;z-index:40;box-shadow:var(--shadow)}
 .totop.show{display:block}
+.visit{position:fixed;right:22px;bottom:22px;z-index:41;display:flex;align-items:center;gap:7px;
+  padding:7px 12px;border-radius:9px;border:1px solid var(--line2);background:var(--paper);
+  box-shadow:var(--shadow);font-size:11px;font-weight:700;color:var(--ink2);
+  transition:background-color .2s,color .2s,border-color .2s}
+.visit svg{width:14px;height:14px;color:var(--accent);flex-shrink:0}
+.visit b{font-size:13px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.visit.offline b{color:var(--ink3)}
 @media(max-width:1100px){
   .kpi{min-width:70px;padding:10px 12px}.kpi b{font-size:18px}
   .hero h1{font-size:24px}
@@ -255,6 +262,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px}
   .row-label{min-width:100%}
   .footer-in{padding:18px 16px 24px;flex-wrap:wrap}
+  .visit{right:12px;bottom:12px;padding:6px 9px}
+  .totop{right:12px;bottom:60px}
 }
 </style>
 </head>
@@ -380,6 +389,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   </div>
 </div>
 
+<div class="visit" id="visit" aria-label="Page views">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.6"/></svg>
+  <span data-i18n="visits">访问</span><b id="vnum">—</b>
+</div>
 <button class="totop" id="totop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Top">↑</button>
 <footer class="footer"><div class="container footer-in"><b>indibase</b><span class="fdot"></span><span data-i18n="footer">分类信息整理自原站 · 仅供学习研究，版权归原作者所有</span></div></footer>
 
@@ -411,6 +424,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
       dSize:"文件大小", download:"下载源码", closeBtn:"关闭",
       footer:"分类信息整理自原站 · 仅供学习研究，版权归原作者所有",
       grpMain:"主图", grpSub:"副图", noPreview:"NO PREVIEW", previewLabel:"预览",
+      visits:"访问",
       themeLight:"浅色",themeDark:"深色",themeOcean:"海洋蓝",themeForest:"森林绿",themeAmber:"暖琥珀"
     },
     en:{
@@ -430,6 +444,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
       dSize:"File size", download:"Download", closeBtn:"Close",
       footer:"Categories from the original site · For study only · Copyright belongs to the original author",
       grpMain:"Main chart", grpSub:"Sub window", noPreview:"NO PREVIEW", previewLabel:"PREVIEW",
+      visits:"Views",
       themeLight:"Light",themeDark:"Dark",themeOcean:"Ocean",themeForest:"Forest",themeAmber:"Amber"
     },
     ja:{
@@ -449,6 +464,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
       dSize:"ファイルサイズ", download:"ダウンロード", closeBtn:"閉じる",
       footer:"分類情報は元サイトに基づきます · 学習用 · 著作権は原作者にあります",
       grpMain:"メイン", grpSub:"サブ", noPreview:"プレビューなし", previewLabel:"プレビュー",
+      visits:"閲覧",
       themeLight:"ライト",themeDark:"ダーク",themeOcean:"オーシャン",themeForest:"フォレスト",themeAmber:"アンバー"
     }
   };
@@ -687,6 +703,33 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   document.getElementById("theme").value=theme;
   setLang(lang);
   apply();
+
+  /* ==== 访问计数：云端计数 + 本机降级 ==== */
+  var VISIT={on:true,endpoint:"https://abacus.jasoncameron.dev",ns:"indibase-a00eafbe",timeout:6000};
+  function initVisitCounter(){
+    var box=document.getElementById("visit"), num=document.getElementById("vnum");
+    if(!VISIT.on){ box.style.display="none"; return; }
+    var host=(location.hostname||"local").replace(/[^a-z0-9.-]/gi,"").slice(0,60)||"local";
+    var key="pv-"+host, LS="indibase-visit-"+key, cached=0;
+    try{ cached=parseInt(localStorage.getItem(LS)||"0",10)||0; }catch(e){}
+    if(cached<0) cached=0;
+    num.textContent=cached?cached.toLocaleString():"—";
+    var ctl=new AbortController(), timer=setTimeout(function(){ctl.abort();},VISIT.timeout);
+    fetch(VISIT.endpoint+"/hit/"+VISIT.ns+"/"+encodeURIComponent(key),{signal:ctl.signal,cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw new Error("counter "+r.status); return r.json(); })
+      .then(function(d){
+        var n=parseInt(d.value,10);
+        if(!isFinite(n)||n<0) throw new Error("bad value");
+        try{ localStorage.setItem(LS,String(n)); }catch(e){}
+        num.textContent=n.toLocaleString(); clearTimeout(timer);
+      })
+      .catch(function(){
+        var n=cached+1;
+        try{ localStorage.setItem(LS,String(n)); }catch(e){}
+        num.textContent=n.toLocaleString(); box.classList.add("offline"); clearTimeout(timer);
+      });
+  }
+  initVisitCounter();
 })();
 </script>
 </body>
