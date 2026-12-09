@@ -1,0 +1,22 @@
+# indibase - allow all crawlers, including Google AdSense / Ad Manager bots
+# Do NOT add Disallow rules for .txt files here: ads.txt must be crawlable.
+
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: AdsBot-Google-Mobile
+Allow: /
+
+User-agent: Google-Display-Ads-Bot
+Allow: /
+
+Sitemap: https://ezexcel.xyz/sitemap.xml
