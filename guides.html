@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>使用指南与编辑内容索引 · indibase</title>
+<meta name="description" content="indibase 编辑内容索引：MT4 / MT5 指标安装教程、MQL4 与 MQL5 差异对照、指标术语表，以及收录实况、免责与版权、隐私政策等全部静态页面入口。">
+<link rel="canonical" href="https://ezexcel.xyz/guides.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231D6FE0'/%3E%3Cpath d='M4 17l5-5 4 4 7-7' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F4F6F9;--paper:#FFFFFF;--ink:#162232;--ink2:#526579;--ink3:#93A1B0;
+    --line:#E3E9F0;--line2:#CCD6E1;--hover:#F5F8FC;
+    --accent:#1D6FE0;--accent-soft:#EAF2FE;--teal-soft:#E7F6F3;
+    --shadow-h:0 5px 12px rgba(26,37,50,.09),0 18px 38px rgba(26,37,50,.13);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0D1420;--paper:#151E2D;--ink:#E9EFF7;--ink2:#A9B7C9;--ink3:#71839B;
+      --line:#26354A;--line2:#384A63;--hover:#1C283A;--accent:#5AA2FF;--accent-soft:#1A3050;
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;font-size:14px;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:40px 22px 70px}
+  .back{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--ink3);text-decoration:none;margin-bottom:26px}
+  .back:hover{color:var(--accent)}
+  header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:26px}
+  h1{font-size:24px;font-weight:800;letter-spacing:-.4px;margin-bottom:8px}
+  .sub{font-size:12px;color:var(--ink3)}
+  .lead{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:16px 18px;font-size:13px;color:var(--ink2);margin-bottom:24px}
+  .tr{display:block;font-size:12px;color:var(--ink3);line-height:1.75;margin-top:7px;padding-left:11px;border-left:2px solid var(--line2)}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-bottom:16px}
+  h2{font-size:15px;font-weight:800;margin-bottom:12px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+  h2 .no{font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.5px}
+  h2 .alt{font-size:11px;font-weight:400;color:var(--ink3)}
+  p{font-size:13px;color:var(--ink2);margin-bottom:9px}
+  p:last-child{margin-bottom:0}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft)}
+  a:hover{border-color:var(--accent)}
+  .guide-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:16px 0 6px}
+  .guide-card{display:block;padding:17px 17px 15px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:var(--bg);transition:.18s;border-bottom-color:var(--line)}
+  .guide-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow-h)}
+  .guide-card b{display:block;font-size:14px;color:var(--ink);margin-bottom:7px;line-height:1.6}
+  .guide-card span{display:block;font-size:12px;line-height:1.8;color:var(--ink2)}
+  .guide-card .tr{color:var(--ink3);margin-top:7px}
+  .guide-card i{display:block;font-style:normal;font-size:10px;color:var(--accent);letter-spacing:.8px;margin-top:11px;font-weight:800}
+  .plinks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 26px;margin-top:12px}
+  .plink{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--bg)}
+  .plink b{display:block;font-size:13px;color:var(--ink);margin-bottom:3px}
+  .plink span{font-size:12px;color:var(--ink2);line-height:1.7}
+  .callout{background:var(--teal-soft);border-radius:8px;padding:12px 15px;font-size:12px;color:var(--ink2);margin-top:12px}
+  .readmore{margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
+  .readmore h3{font-size:13px;font-weight:800;margin-bottom:9px}
+  .readmore a{display:inline-block;margin:3px 14px 3px 0;font-size:12px}
+  footer{margin-top:34px;text-align:center;font-size:11px;color:var(--ink3);line-height:2}
+  footer a{margin:0 5px;border:0}
+  @media(max-width:760px){.guide-cards,.plinks{grid-template-columns:1fr}}
+  @media(max-width:560px){.wrap{padding:26px 15px 50px}h1{font-size:20px}section{padding:18px 17px}}
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+  <a class="back" href="./">← 返回指标库</a>
+
+  <header>
+    <h1>使用指南与编辑内容索引</h1>
+    <div class="sub">EDITORIAL / 先把指标用对，再谈策略 · 原创编辑页 · 2026-12-09</div>
+  </header>
+
+  <div class="lead">
+    收录近万条源码只是第一步。真正容易踩坑的是安装路径搞错、把 MT4 的 <code>.mq4</code> 放进 MT5、看不懂参数面板，或者把会重绘的指标当成已经确认的信号。这里汇总本站全部原创说明与资料页：三篇入门指南各解决一个具体问题，另加数据口径、版权与隐私页面。全部静态、不要求注册，切换语言也不会丢失内容。
+    <span class="tr">Collecting ten thousand source files is only the first step. The common mistakes are putting files in the wrong data folder, loading an .mq4 indicator into MT5, misreading the inputs panel, or treating a repainting tool as a confirmed signal. This index collects every original guide and reference page on the site; all are static and require no account.</span>
+    <span class="tr">一万件のソースを集めるのは第一歩にすぎません。よくある失敗は、データフォルダを間違える、.mq4 を MT5 に入れる、パラメータ画面を読み違える、リペイントする指標を確定シグナルと扱う、といったものです。本サイトの独自解説・資料ページをここにまとめました。すべて静的ページで、登録は不要です。</span>
+  </div>
+
+  <section id="s1">
+    <h2><span class="no">01</span>三篇入门指南 <span class="alt">Start here</span></h2>
+    <p>按实际使用顺序排的：先能装上去，再知道两个平台为什么不能混用，最后读懂文件名里的缩写。每篇都配了步骤或对照表，不依赖任何第三方文案。</p>
+    <div class="guide-cards">
+      <a class="guide-card" href="guide-install.html">
+        <b>安装与加载：从下载到出现在图表上</b>
+        <span>分清 MT4 / MT5 的数据目录，讲清 .mq4、.mq5、.ex4 / .ex5 的关系，编译失败与指标不显示的排查顺序，以及为什么建议先在模拟盘观察一轮。</span>
+        <span class="tr">Where the files go, how source and compiled files differ, and a step-by-step checklist for a blank chart.</span>
+        <i>GUIDE 01 · 安装教程</i>
+      </a>
+      <a class="guide-card" href="mt4-vs-mt5.html">
+        <b>MT4 与 MT5：同一个指标为什么不能通用</b>
+        <span>对比 MQL4 与 MQL5 在缓冲区声明、绘图属性、时间周期与订单模型上的差别，说明哪些指标能移植、哪些必须重写，以及下载时该看哪个扩展名。</span>
+        <span class="tr">Buffers, plot properties, timeframe handling and why a file extension is not a formality.</span>
+        <i>GUIDE 02 · 平台对比</i>
+      </a>
+      <a class="guide-card" href="glossary.html">
+        <b>指标术语表：读懂文件名里的缩写</b>
+        <span>把 MA、EMA、RSI、MACD、ADX、ATR、ZigZag、repaint、buffer、input 等高频词按「是什么 / 看哪里 / 常见误区」整理成可查的条目。</span>
+        <span class="tr">A short, plain-language dictionary of the abbreviations that show up in indicator names.</span>
+        <i>GUIDE 03 · 术语表</i>
+      </a>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2><span class="no">02</span>资料与说明页 <span class="alt">Reference pages</span></h2>
+    <p>检索库负责把条目摆好，下面这些页负责回答「数据从哪来」「谁能用」「第三方服务做了什么」。</p>
+    <div class="plinks">
+      <a class="plink" href="data-sample.html"><b>收录实况 · 逐条数据样本</b><span>40 条真实样本表，逐条列出平台、窗口、形态、参数个数、文件大小、截图与原作者，并说明各字段的读取口径。</span></a>
+      <a class="plink" href="notice.html"><b>免责与版权</b><span>内容来源、版权归属、使用限制，以及权利人提交下架请求的方式。</span></a>
+      <a class="plink" href="privacy.html"><b>隐私政策</b><span>中英日三语，说明 Cookie、第三方广告与访问计数服务、本地存储及联系方式。</span></a>
+      <a class="plink" href="./"><b>指标检索库（首页）</b><span>9,968 条 MT4 / MT5 指标，按平台、显示窗口、绘制形态、参数个数与原作者筛选。</span></a>
+    </div>
+    <div class="callout">首页只保留检索与一小段「关于本站」。把这些说明集中到这里，是为了让找指标的人不必先滚过长篇文字，而需要核实口径或按步骤上手的人，能有一个固定入口。</div>
+  </section>
+
+  <section id="s3">
+    <h2><span class="no">03</span>关于这些页面 <span class="alt">Why they exist</span></h2>
+    <p>指标卡片上的一行标签，讲不清「怎么装到终端里」「为什么扩展名不能改」「RSI 和 MTF 分别是什么意思」这三件事。它们是不同性质的问题，硬塞进同一个弹窗只会让两边都变难用。所以本站把它们拆成独立页面：每篇只解决一个具体问题，配步骤、对照表或词条，彼此互相链接，也都能从首页页脚与网站地图到达。</p>
+    <p>需要说明的是，本站的说明文字按指标类型整理，属于类型级的通用介绍，不针对某一个文件的内部算法下结论；具体算法、默认周期与信号逻辑，一律以源码中的 <code>input</code> 声明、注释与版权声明为准。源码与截图版权归各自作者所有，本站仅作学习研究用途的整理与索引，不提供金融建议。</p>
+    <p>后续计划按同一模板继续补常见问题（FAQ）、更新日志，以及按主图 / 副图、趋势 / 震荡等用途分类的用法指南。新增页面会先给样页确认再铺开，不会一次性改动近万条记录，避免回退成本。</p>
+    <span class="tr">A single card label cannot explain installation, language differences and indicator vocabulary at once. These are separate problems, so each gets its own static page with steps, comparison tables or glossary entries. All descriptions are type-level guidance; the source code remains authoritative. Further pages (FAQ, changelog, usage guides) will be added incrementally after review.</span>
+    <span class="tr">卡片の一行では、導入手順・言語の違い・用語の意味を同時に説明できません。性質の異なる問題なので、それぞれ手順・比較表・用語解説を備えた静的ページに分けました。本サイトの説明は類型単位の一般解説であり、正確な仕様はソースが優先です。FAQ・更新履歴・用途別ガイドは確認後に段階的に追加します。</span>
+  </section>
+
+  <div class="readmore">
+    <h3>继续阅读</h3>
+    <a href="guide-install.html">从安装教程开始 →</a>
+    <a href="data-sample.html">查看逐条数据样本 →</a>
+    <a href="./">返回检索库 →</a>
+  </div>
+
+  <footer>
+    <div><a href="./">指标库</a> · <a href="guides.html">指南索引</a> · <a href="data-sample.html">收录实况</a> · <a href="guide-install.html">安装教程</a> · <a href="mt4-vs-mt5.html">平台对比</a> · <a href="glossary.html">术语表</a> · <a href="notice.html">免责与版权</a> · <a href="privacy.html">隐私政策</a></div>
+    <div>© indibase · 学习研究用途的整理与索引 · 不提供金融建议</div>
+  </footer>
+</div>
+</body>
+</html>

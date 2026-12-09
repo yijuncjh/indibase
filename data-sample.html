@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>收录实况：40 条逐条真实数据样本 · indibase</title>
+<meta name="description" content="indibase 收录实况：从 9,968 个 MT4 / MT5 指标中抽取 40 条真实样本，逐条列出平台、显示窗口、绘制形态、可调参数个数、文件大小、预览截图与原作者，并说明各字段的读取口径。">
+<link rel="canonical" href="https://ezexcel.xyz/data-sample.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231D6FE0'/%3E%3Cpath d='M4 17l5-5 4 4 7-7' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F4F6F9;--paper:#FFFFFF;--ink:#162232;--ink2:#526579;--ink3:#93A1B0;
+    --line:#E3E9F0;--line2:#CCD6E1;--hover:#F5F8FC;
+    --accent:#1D6FE0;--accent-soft:#EAF2FE;--teal-soft:#E7F6F3;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0D1420;--paper:#151E2D;--ink:#E9EFF7;--ink2:#A9B7C9;--ink3:#71839B;
+      --line:#26354A;--line2:#384A63;--hover:#1C283A;--accent:#5AA2FF;--accent-soft:#1A3050;
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;font-size:14px;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto;padding:40px 22px 70px}
+  .back{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--ink3);text-decoration:none;margin-bottom:26px}
+  .back:hover{color:var(--accent)}
+  header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:26px}
+  h1{font-size:24px;font-weight:800;letter-spacing:-.4px;margin-bottom:8px}
+  .sub{font-size:12px;color:var(--ink3)}
+  .lead{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:16px 18px;font-size:13px;color:var(--ink2);margin-bottom:22px}
+  .tr{display:block;font-size:12px;color:var(--ink3);line-height:1.75;margin-top:7px;padding-left:11px;border-left:2px solid var(--line2)}
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:24px}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:13px 14px}
+  .stat b{display:block;font-size:19px;font-weight:800;color:var(--accent);letter-spacing:-.3px}
+  .stat span{display:block;font-size:11px;color:var(--ink3);margin-top:2px}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-bottom:16px}
+  h2{font-size:15px;font-weight:800;margin-bottom:12px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+  h2 .no{font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.5px}
+  h2 .alt{font-size:11px;font-weight:400;color:var(--ink3)}
+  p{font-size:13px;color:var(--ink2);margin-bottom:9px}
+  p:last-child{margin-bottom:0}
+  ul{margin:8px 0 4px 20px}
+  li{font-size:13px;color:var(--ink2);margin-bottom:7px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft)}
+  a:hover{border-color:var(--accent)}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink)}
+  .table-wrap{overflow-x:auto;margin:4px 0 12px;border:1px solid var(--line);border-radius:9px}
+  table{width:100%;border-collapse:collapse;font-size:12px;min-width:760px}
+  th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap;color:var(--ink2)}
+  th{background:var(--hover);font-weight:800;color:var(--ink3);font-size:11px;letter-spacing:.4px}
+  tr:last-child td{border-bottom:0}
+  td.nm{color:var(--ink);font-weight:600}
+  td.au{color:var(--ink3)}
+  .note{font-size:12px;color:var(--ink3);margin-top:10px}
+  .callout{background:var(--teal-soft);border-radius:8px;padding:12px 15px;font-size:12px;color:var(--ink2);margin-top:12px}
+  .readmore{margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
+  .readmore h3{font-size:13px;font-weight:800;margin-bottom:9px}
+  .readmore a{display:inline-block;margin:3px 14px 3px 0;font-size:12px}
+  footer{margin-top:34px;text-align:center;font-size:11px;color:var(--ink3);line-height:2}
+  footer a{margin:0 5px;border:0}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.wrap{padding:26px 15px 50px}h1{font-size:20px}section{padding:18px 17px}}
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+  <a class="back" href="./">← 返回指标库</a>
+
+  <header>
+    <h1>收录实况：每一条都是不同的文件</h1>
+    <div class="sub">DATA SAMPLE / 逐条真实数据 · 静态可索引 · 2026-12-09</div>
+  </header>
+
+  <div class="lead">
+    这个库里没有两条记录是同一份文件。下表把能从源码与收录过程中核实的事实直接列出来：它属于哪个平台、画在主图还是副图、用什么形态绘制、源码里有多少个可调参数、文件多大、有没有预览截图、原作者是谁。本站不替指标写算法说明，也不把一段模板文字复制一万遍 —— 每一行都是从真实文件里读出来的值，连「未检出」和「0 个」本身也是该文件特有的信息。
+    <span class="tr">Every row below describes a different file. The columns are read directly from the source and the archive rather than generated from a template: platform, display window, drawing style, number of adjustable inputs, file size, whether a preview image exists, and the author declared in the source header. Even a zero or &quot;not detected&quot; value is meaningful information about that particular file.</span>
+    <span class="tr">下の各行はそれぞれ別のファイルを表し、テンプレートではなくソースと収録データから読み取った値です。プラットフォーム、表示ウィンドウ、描画形態、調整可能パラメータ数、ファイルサイズ、プレビュー画像の有無、ソースに記載された作者を並べています。「0」「未検出」という値もそのファイル固有の情報です。</span>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>9,968</b><span>收录条目</span></div>
+    <div class="stat"><b>6,467</b><span>带预览截图</span></div>
+    <div class="stat"><b>93.1%</b><span>标注原作者</span></div>
+    <div class="stat"><b>113</b><span>说明细分类型</span></div>
+    <div class="stat"><b>88.2</b><span>每类平均覆盖条数</span></div>
+  </div>
+
+  <section id="s1">
+    <h2><span class="no">01</span>40 条真实样本 <span class="alt">Sample rows</span></h2>
+    <p>从 9,968 条中按说明类型各取一条，再兼顾 MT4 / MT5 两个平台与不同绘制形态，得到下面 40 行。字段值逐条不同，可以直接看出这个库里既有 1 KB 上下的轻量小工具，也有几十 KB 的多功能面板。表格是静态 HTML，不需要执行 JavaScript 就能读到全部内容。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>指标名称</th><th>平台</th><th>窗口 / 形态</th><th>可调参数</th><th>文件大小</th><th>预览图</th><th>原作者</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">Donchian Channels - Generalized version</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>5 个</td><td>3.5 KB</td><td>有</td><td class="au">Luis Guilherme Damiani</td></tr>
+          <tr><td class="nm">Ehlers Super Smoother Smoothed oscillator</td><td>MT4</td><td>副图 · 直方图</td><td>3 个</td><td>2.1 KB</td><td>有</td><td class="au">Julien Loutre</td></tr>
+          <tr><td class="nm">LGP_Ivanoff_Maloma-Demark_Levels</td><td>MT4</td><td>主图 · 点 / 箭头</td><td>4 个</td><td>3.6 KB</td><td>有</td><td class="au">LGP</td></tr>
+          <tr><td class="nm">(T_S_R)-Daily Range Calculator v2[1].0</td><td>MT4</td><td>主图 · 文字 / 数字</td><td>1 个</td><td>7.1 KB</td><td>有</td><td class="au">Ogeima</td></tr>
+          <tr><td class="nm">AMA Trend Line wo Range__case2</td><td>MT4</td><td>未标注 · 未标注</td><td>6 个</td><td>4.1 KB</td><td>有</td><td class="au">Profi_R</td></tr>
+          <tr><td class="nm">Ehlers Two Pole Super Smoother Filter</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>1 个</td><td>2.7 KB</td><td>有</td><td class="au">Coded by Witold Wozni…</td></tr>
+          <tr><td class="nm">Holt_double_exponential_smoothing_trend</td><td>MT4</td><td>副图 · 直方图</td><td>10 个</td><td>8.8 KB</td><td>有</td><td class="au">mladen, , MetaQuotes …</td></tr>
+          <tr><td class="nm">Candle-Closing-Time-Remaining-lCCTRp</td><td>MT4</td><td>主图 · 文字 / 数字</td><td>4 个</td><td>3.8 KB</td><td>有</td><td class="au">Foad Tahmasebi</td></tr>
+          <tr><td class="nm">KawaseOsyo_StochasticHistogram</td><td>MT4</td><td>未标注 · 未标注</td><td>4 个</td><td>3.3 KB</td><td>有</td><td class="au">By KawaseOsyo,TransEd…</td></tr>
+          <tr><td class="nm">Fibonacci-based Moving Averages- Part 1</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>7 个</td><td>4.4 KB</td><td>有</td><td class="au">WWMMACAU</td></tr>
+          <tr><td class="nm">Detrended_Synthetic_Price_dbarsf</td><td>MT4</td><td>主图 · 柱 / 直方图</td><td>4 个</td><td>8.7 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">wajdyss_Account_Information_Indicator_V1</td><td>MT4</td><td>主图 · 文字 / 数字</td><td>3 个</td><td>5.9 KB</td><td>有</td><td class="au">Wajdyss</td></tr>
+          <tr><td class="nm">PivotCustom_4TimeFramesmonthlyweekly</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>6 个</td><td>45.1 KB</td><td>有</td><td class="au">MetaQuotes Software C…</td></tr>
+          <tr><td class="nm">iBearsBulls_Advanced_Histo_v1.0</td><td>MT4</td><td>副图 · 柱</td><td>4 个</td><td>9.6 KB</td><td>有</td><td class="au">Nikolaos Pantzos</td></tr>
+          <tr><td class="nm">0_-_Constant_Range_Detector_-_v2</td><td>MT4</td><td>主图 · 文字 / 数字</td><td>7 个</td><td>2.2 KB</td><td>有</td><td class="au">File45</td></tr>
+          <tr><td class="nm">WAJDYSS_SSL_channel_chart_alert_indicator_v2</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>6 个</td><td>5.3 KB</td><td>有</td><td class="au">wajdyss</td></tr>
+          <tr><td class="nm">double_smoothed_stochastic_1_2_on_chart</td><td>MT5</td><td>主图 · 柱 / 直方图</td><td>11 个</td><td>11.3 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">sideway_or__trend_v_1_2_update</td><td>MT4</td><td>主图 · 文字 / 数字</td><td>1 个</td><td>4.4 KB</td><td>有</td><td class="au">reza rahmad</td></tr>
+          <tr><td class="nm">Zigzag_with_line_at_lows_and_line_at_highs</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>3 个</td><td>7.7 KB</td><td>有</td><td class="au">deVries</td></tr>
+          <tr><td class="nm">MACD Crossing the zero level (color candles)</td><td>MT5</td><td>主图 · 柱 / 直方图</td><td>5 个</td><td>14.9 KB</td><td>有</td><td class="au">Vladimir Karputov</td></tr>
+          <tr><td class="nm">Blau_-_T3_ergodic_candlestick_oscillator_1.02</td><td>MT5</td><td>副图 · 符号</td><td>7 个</td><td>8.1 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">ronz_higher_timeframe_high_n_low</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>2 个</td><td>5.3 KB</td><td>有</td><td class="au">Rony Nofrianto, Indon…</td></tr>
+          <tr><td class="nm">Rj_SlidingRangeRj_Digit_System_Alert</td><td>MT5</td><td>主图 · 柱 / 直方图</td><td>12 个</td><td>31.0 KB</td><td>有</td><td class="au">RJ Rjabkov Alexander</td></tr>
+          <tr><td class="nm">Laguerre stripped of double stochastic</td><td>MT5</td><td>副图 · 符号</td><td>3 个</td><td>11.1 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">Bunnygirl Cross and Daily Open</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>4 个</td><td>9.7 KB</td><td>有</td><td class="au">David W. Thomas</td></tr>
+          <tr><td class="nm">Accumulative swing index smoothed - fl</td><td>MT5</td><td>副图 · 连续线</td><td>6 个</td><td>13.3 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">Asymmetric bands oscillator (extended)</td><td>MT5</td><td>副图 · 连续线</td><td>5 个</td><td>11.6 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">ATR adaptive smooth Laguerre RSI (dlvl)</td><td>MT5</td><td>副图 · 连续线</td><td>4 个</td><td>14.4 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">CCI (double smoothed Wilders EMA)(fl)</td><td>MT5</td><td>副图 · 连续线</td><td>7 个</td><td>15.7 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">DSL synthetic super smoother momentum</td><td>MT5</td><td>副图 · 连续线</td><td>7 个</td><td>14.4 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">Ehlers inverse fisher transform of rsi(OMA)</td><td>MT5</td><td>副图 · 连续线</td><td>8 个</td><td>13.5 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">Hans_Indicator_x62_Cloud_System_Alert</td><td>MT5</td><td>主图 · 线 / 虚线</td><td>10 个</td><td>64.8 KB</td><td>有</td><td class="au">Shimodax</td></tr>
+          <tr><td class="nm">Historical volatility bands - high-low</td><td>MT5</td><td>主图 · 线 / 虚线</td><td>4 个</td><td>7.1 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">McClellan Summation Index (smoother)(fl)</td><td>MT5</td><td>副图 · 连续线</td><td>9 个</td><td>16.7 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">RSI candles - smoothed - with trend envelopes</td><td>MT5</td><td>副图 · 连续线</td><td>4 个</td><td>20.9 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">Standard deviation ratio adaptive EMA</td><td>MT5</td><td>主图 · 线 / 虚线</td><td>2 个</td><td>14.5 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">Standard_Deviation_Moving_Average_Ratio</td><td>MT5</td><td>副图 · 连续线</td><td>2 个</td><td>8.3 KB</td><td>有</td><td class="au">MetaQuotes Software C…</td></tr>
+          <tr><td class="nm">Sylvain_Vervoort_rainbow_moving_average</td><td>MT5</td><td>主图 · 线 / 虚线</td><td>1 个</td><td>13.7 KB</td><td>有</td><td class="au">MetaQuotes Software C…</td></tr>
+          <tr><td class="nm">Efficiency ratio directional levels</td><td>MT5</td><td>副图 · 连续线</td><td>4 个</td><td>12.1 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">Intraday Keltner channel (extended)</td><td>MT5</td><td>主图 · 线 / 虚线</td><td>3 个</td><td>8.6 KB</td><td>有</td><td class="au">mladen</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">表中为静态展示的抽样数据，完整索引请到<a href="./">指标库</a>用搜索框与筛选条件查询。参数个数与文件大小以源码为准，使用前请自行编译验证。</p>
+  </section>
+
+  <section id="s2">
+    <h2><span class="no">02</span>各字段是怎么来的 <span class="alt">Field definitions</span></h2>
+    <p><b>可调参数</b>由脚本扫描源码头部的 <code>input</code> / <code>extern</code> / <code>sinput</code> 声明计数得到，反映该文件实际暴露了多少个可配置项；显示「未检出」表示源码里没有这类声明，行为基本写死。<b>原作者</b>与来源链接取自源码内的 <code>#property copyright</code> / <code>#property link</code>，是作者自己的声明，本站原样保留、不做认证，也不删改任何版权头。</p>
+    <p><b>窗口 / 形态</b>按收录时原站的展示信息整理，主图指标叠在价格上，副图指标独占一个子窗口；<b>预览图</b>表示收录时是否拿到了截图，与信号质量无关。目前说明文案按平台、窗口、形态、参数档、截图有无、文件大小等真实维度细分为 113 类，平均每段说明覆盖 88.2 条，详情页还会附上该条专属的文件档案，因此没有两条详情正文完全相同。</p>
+    <span class="tr">Input counts come from input / extern / sinput declarations. Author and link values come from #property copyright / #property link headers and are reproduced verbatim. Window and drawing style follow the archive metadata; a preview image does not imply anything about signal quality.</span>
+    <span class="tr">パラメータ数は input / extern / sinput 宣言を数えたものです。作者・リンクは #property copyright / #property link の記述をそのまま転載しています。ウィンドウ・描画形態は収録時の情報に基づき、プレビュー画像の有無はシグナルの品質とは無関係です。</span>
+  </section>
+
+  <section id="s3">
+    <h2><span class="no">03</span>怎么读这张表 <span class="alt">How to read it</span></h2>
+    <ul>
+      <li><b>参数不是越多越好。</b>0 个或「未检出」通常意味着行为写死，常见于固定周期的显示类小工具；10 个以上往往是多合一面板，或带警报、多时间周期、颜色配置的复合指标。下载前先看默认值，别在实盘上边用边猜。</li>
+      <li><b>文件大小只作参考。</b>超过 40 KB 的文件常常内嵌了绘图辅助函数或读取多个周期的历史数据，但体积与算法复杂度并不严格相关，几 KB 的源码也可能包含很绕的数学处理。</li>
+      <li><b>「有预览图」不等于「已验证」。</b>本站只做整理与索引，不改动第三方源码、不回测、不保证可用性。是否重绘、是否适配当前终端版本，需要自己在模拟盘上确认。</li>
+      <li><b>同名不等于同一份实现。</b>同一个名字在 MT4 和 MT5 下常是两份独立源码，参数个数、默认值甚至算法都可能不同；本站把它们当作两条记录分别收录，参数个数正好是区分线索之一。</li>
+    </ul>
+    <div class="callout">把这些数据单独放一页，是为了让首页保持纯粹的检索体验：找指标的人不必先滚过一张长表，而需要核实收录口径、或想看逐条差异的人，可以有一个主题明确、能被直接索引的入口。想按顺序上手，请从<a href="guides.html">使用指南索引</a>开始。</div>
+    <span class="tr">A higher input count is not automatically better; zero often means a fixed-behaviour display tool, while 10+ usually means a multi-function panel. File size is a weak proxy for complexity. A preview image is not a validation of the indicator. Identical names on MT4 and MT5 are separate implementations.</span>
+  </section>
+
+  <div class="readmore">
+    <h3>继续阅读</h3>
+    <a href="guides.html">使用指南索引 →</a>
+    <a href="guide-install.html">安装与加载教程 →</a>
+    <a href="mt4-vs-mt5.html">MT4 与 MT5 的差异 →</a>
+    <a href="glossary.html">指标术语表 →</a>
+    <a href="./">返回检索库 →</a>
+  </div>
+
+  <footer>
+    <div><a href="./">指标库</a> · <a href="guides.html">指南索引</a> · <a href="data-sample.html">收录实况</a> · <a href="guide-install.html">安装教程</a> · <a href="mt4-vs-mt5.html">平台对比</a> · <a href="glossary.html">术语表</a> · <a href="notice.html">免责与版权</a> · <a href="privacy.html">隐私政策</a></div>
+    <div>© indibase · 学习研究用途的整理与索引 · 不提供金融建议</div>
+  </footer>
+</div>
+</body>
+</html>
