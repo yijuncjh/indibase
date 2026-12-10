@@ -111,11 +111,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .kpi:first-child b{color:var(--accent)}
 .kpi span{font-size:10px;color:var(--ink3);font-weight:650;letter-spacing:.3px}
 /* ---------- SUPPORT ---------- */
-.bmc-btn{display:inline-flex;align-items:center;gap:6px;margin-top:11px;
-  padding:6px 12px;border:1px solid var(--line2);border-radius:7px;
-  background:var(--paper);color:var(--ink2);font-size:11px;font-weight:700;
-  text-decoration:none;transition:.16s;box-shadow:0 1px 2px var(--grid-line)}
-.bmc-btn:hover{border-color:#E8C400;color:var(--ink);background:#FFFDF0;transform:translateY(-1px)}
+.bmc-btn{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;
+  padding:6px 12px;border:1px solid #F47621;border-radius:7px;
+  background:#F47621;color:#fff;font-size:11.5px;font-weight:750;
+  text-decoration:none;transition:.16s;box-shadow:0 2px 7px rgba(244,118,33,.28)}
+.bmc-btn:hover{background:#E26613;border-color:#E26613;color:#fff;transform:translateY(-1px);
+  box-shadow:0 4px 12px rgba(244,118,33,.36)}
 .bmc-btn svg{width:14px;height:14px;flex:none}
 
 /* ---------- CATEGORY BOARD ---------- */
@@ -302,6 +303,15 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   .kpi{min-width:70px;padding:10px 12px}.kpi b{font-size:18px}
   .hero h1{font-size:24px}
 }
+@media(max-width:620px){
+  .topbar-in{gap:7px}
+  .brand{font-size:13px}
+  .brand-sub,.brand-div{display:none}
+  .tools{gap:5px}
+  .tool-select{padding:5px 6px;font-size:11px;max-width:74px}
+  .bmc-btn span{display:none}
+  .bmc-btn{padding:6px 8px}
+}
 @media(max-width:780px){
   .hero-in{grid-template-columns:1fr;gap:18px;padding-top:24px;padding-bottom:22px}
   .hero-chart{display:none}
@@ -338,6 +348,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
         <option value="en">English</option>
         <option value="ja">日本語</option>
       </select>
+      <a class="bmc-btn" href="https://buymeacoffee.com/yijuncjhd" target="_blank" rel="noopener noreferrer" title="Buy me a coffee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg><span data-i18n="supportText">支持本站</span></a>
     </div>
   </div>
 </header>
@@ -359,7 +370,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
         <div class="eyebrow"><i></i><span data-i18n="eyebrow">INDIBASE · INDICATOR INDEX</span></div>
         <h1 data-i18n="heroTitle">MT4 / MT5 自定义指标库 · 9,968 个源码与截图</h1>
         <p data-i18n="heroSub">收录近万条 MT4 / MT5 自定义指标，提供 .mq4 / .mq5 源码下载、预览截图与原作者标注；可按平台、主图 / 副图窗口、绘制形态与参数个数筛选，并附安装教程、平台对比和指标术语表。</p>
-          <a class="bmc-btn" href="https://buymeacoffee.com/yijuncjhd" target="_blank" rel="noopener noreferrer" title="Buy me a coffee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg><span data-i18n="supportText">支持本站</span></a>
       </div>
       <div class="kpis" id="kpis"></div>
     </div>
