@@ -110,6 +110,13 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .kpi b{display:block;font-size:19px;line-height:1.25;font-weight:750;color:var(--ink);letter-spacing:-.4px}
 .kpi:first-child b{color:var(--accent)}
 .kpi span{font-size:10px;color:var(--ink3);font-weight:650;letter-spacing:.3px}
+/* ---------- SUPPORT ---------- */
+.bmc-btn{display:inline-flex;align-items:center;gap:6px;margin-top:11px;
+  padding:6px 12px;border:1px solid var(--line2);border-radius:7px;
+  background:var(--paper);color:var(--ink2);font-size:11px;font-weight:700;
+  text-decoration:none;transition:.16s;box-shadow:0 1px 2px var(--grid-line)}
+.bmc-btn:hover{border-color:#E8C400;color:var(--ink);background:#FFFDF0;transform:translateY(-1px)}
+.bmc-btn svg{width:14px;height:14px;flex:none}
 
 /* ---------- CATEGORY BOARD ---------- */
 .board{background:var(--paper);border-bottom:1px solid var(--line)}
@@ -352,6 +359,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
         <div class="eyebrow"><i></i><span data-i18n="eyebrow">INDIBASE · INDICATOR INDEX</span></div>
         <h1 data-i18n="heroTitle">MT4 / MT5 自定义指标库 · 9,968 个源码与截图</h1>
         <p data-i18n="heroSub">收录近万条 MT4 / MT5 自定义指标，提供 .mq4 / .mq5 源码下载、预览截图与原作者标注；可按平台、主图 / 副图窗口、绘制形态与参数个数筛选，并附安装教程、平台对比和指标术语表。</p>
+          <a class="bmc-btn" href="https://buymeacoffee.com/yijuncjhd" target="_blank" rel="noopener noreferrer" title="Buy me a coffee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg><span data-i18n="supportText">支持本站</span></a>
       </div>
       <div class="kpis" id="kpis"></div>
     </div>
@@ -505,7 +513,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 
   var I18N = {
     zh:{
-      brandSub:"MT4 / MT5 自定义指标库", eyebrow:"INDIBASE · INDICATOR INDEX",
+      supportText:"支持本站 · 请作者喝杯咖啡", brandSub:"MT4 / MT5 自定义指标库", eyebrow:"INDIBASE · INDICATOR INDEX",
       heroTitle:"MT4 / MT5 自定义指标库 · 9,968 个源码与截图", heroSub:"收录近万条 MT4 / MT5 自定义指标，提供 .mq4 / .mq5 源码下载、预览截图与原作者标注；可按平台、主图 / 副图窗口、绘制形态与参数个数筛选，并附安装教程、平台对比和指标术语表。",
       boardTitle:"分类速览", boardHint:"点击分类标签快速筛选",
       listTitle:"指标列表", listSub:"按名称排序 · 点击卡片预览",
@@ -541,7 +549,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
       themeLight:"浅色",themeDark:"深色",themeOcean:"海洋蓝",themeForest:"森林绿",themeAmber:"暖琥珀"
     },
     en:{
-      brandSub:"MT4 / MT5 Custom Indicators", eyebrow:"INDIBASE · INDICATOR INDEX",
+      supportText:"Support this site", brandSub:"MT4 / MT5 Custom Indicators", eyebrow:"INDIBASE · INDICATOR INDEX",
       heroTitle:"MT4 / MT5 Custom Indicator Library · 9,968 Sources & Charts", heroSub:"Browse nearly 10,000 MT4 / MT5 custom indicators with .mq4 / .mq5 source downloads, preview charts and author credits. Filter by platform, main or sub window, drawing style and input count; plus install guides, a platform comparison and an indicator glossary.",
       boardTitle:"BROWSE BY CATEGORY", boardHint:"Click a category chip to filter instantly",
       listTitle:"All indicators", listSub:"Sorted by name · Click a card to preview",
@@ -577,7 +585,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
       themeLight:"Light",themeDark:"Dark",themeOcean:"Ocean",themeForest:"Forest",themeAmber:"Amber"
     },
     ja:{
-      brandSub:"MT4 / MT5 カスタムインジケーター", eyebrow:"INDIBASE · INDICATOR INDEX",
+      supportText:"このサイトを応援", brandSub:"MT4 / MT5 カスタムインジケーター", eyebrow:"INDIBASE · INDICATOR INDEX",
       heroTitle:"MT4 / MT5 カスタムインジケーター庫 · 9,968 件のソースと画像", heroSub:"MT4 / MT5 カスタムインジケーター約 1 万件を収録。.mq4 / .mq5 ソースのダウンロード、プレビュー画像、作者情報を掲載。プラットフォーム・メイン／サブウィンドウ・描画形式・パラメータ数で絞り込み可能。導入ガイド・プラットフォーム比較・用語集も併設。",
       boardTitle:"カテゴリー一覧", boardHint:"カテゴリーをクリックするとすぐに絞り込めます",
       listTitle:"インジケーター一覧", listSub:"名前順 · カードをクリックしてプレビュー",
