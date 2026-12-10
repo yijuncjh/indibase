@@ -45,7 +45,7 @@
   a:hover{border-color:var(--accent)}
   code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink)}
   .table-wrap{overflow-x:auto;margin:4px 0 12px;border:1px solid var(--line);border-radius:9px}
-  table{width:100%;border-collapse:collapse;font-size:12px;min-width:760px}
+  table{width:100%;border-collapse:collapse;font-size:12px;min-width:920px}
   th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap;color:var(--ink2)}
   th{background:var(--hover);font-weight:800;color:var(--ink3);font-size:11px;letter-spacing:.4px}
   tr:last-child td{border-bottom:0}
@@ -53,6 +53,11 @@
   td.au{color:var(--ink3)}
   .note{font-size:12px;color:var(--ink3);margin-top:10px}
   .callout{background:var(--teal-soft);border-radius:8px;padding:12px 15px;font-size:12px;color:var(--ink2);margin-top:12px}
+  .reading{border-top:1px solid var(--line);padding:11px 0 10px}
+  .reading:first-of-type{border-top:0}
+  .reading b{display:block;font-size:12px;color:var(--ink);margin-bottom:3px}
+  .reading span{display:block;font-size:12px;color:var(--ink2);line-height:1.75}
+  .reading .tag{display:inline-block;font-size:10px;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 6px;margin-left:7px;vertical-align:1px}
   .readmore{margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
   .readmore h3{font-size:13px;font-weight:800;margin-bottom:9px}
   .readmore a{display:inline-block;margin:3px 14px 3px 0;font-size:12px}
@@ -90,56 +95,102 @@
     <p>从 9,968 条中按说明类型各取一条，再兼顾 MT4 / MT5 两个平台与不同绘制形态，得到下面 40 行。字段值逐条不同，可以直接看出这个库里既有 1 KB 上下的轻量小工具，也有几十 KB 的多功能面板。表格是静态 HTML，不需要执行 JavaScript 就能读到全部内容。</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>指标名称</th><th>平台</th><th>窗口 / 形态</th><th>可调参数</th><th>文件大小</th><th>预览图</th><th>原作者</th></tr></thead>
+        <thead><tr><th>指标名称</th><th>平台</th><th>窗口 / 形态</th><th>可调参数</th><th>文件大小</th><th>预览图</th><th>原作者</th><th>版权声明状态</th></tr></thead>
         <tbody>
-          <tr><td class="nm">Donchian Channels - Generalized version</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>5 个</td><td>3.5 KB</td><td>有</td><td class="au">Luis Guilherme Damiani</td></tr>
-          <tr><td class="nm">Ehlers Super Smoother Smoothed oscillator</td><td>MT4</td><td>副图 · 直方图</td><td>3 个</td><td>2.1 KB</td><td>有</td><td class="au">Julien Loutre</td></tr>
-          <tr><td class="nm">LGP_Ivanoff_Maloma-Demark_Levels</td><td>MT4</td><td>主图 · 点 / 箭头</td><td>4 个</td><td>3.6 KB</td><td>有</td><td class="au">LGP</td></tr>
-          <tr><td class="nm">(T_S_R)-Daily Range Calculator v2[1].0</td><td>MT4</td><td>主图 · 文字 / 数字</td><td>1 个</td><td>7.1 KB</td><td>有</td><td class="au">Ogeima</td></tr>
-          <tr><td class="nm">AMA Trend Line wo Range__case2</td><td>MT4</td><td>未标注 · 未标注</td><td>6 个</td><td>4.1 KB</td><td>有</td><td class="au">Profi_R</td></tr>
-          <tr><td class="nm">Ehlers Two Pole Super Smoother Filter</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>1 个</td><td>2.7 KB</td><td>有</td><td class="au">Coded by Witold Wozni…</td></tr>
-          <tr><td class="nm">Holt_double_exponential_smoothing_trend</td><td>MT4</td><td>副图 · 直方图</td><td>10 个</td><td>8.8 KB</td><td>有</td><td class="au">mladen, , MetaQuotes …</td></tr>
-          <tr><td class="nm">Candle-Closing-Time-Remaining-lCCTRp</td><td>MT4</td><td>主图 · 文字 / 数字</td><td>4 个</td><td>3.8 KB</td><td>有</td><td class="au">Foad Tahmasebi</td></tr>
-          <tr><td class="nm">KawaseOsyo_StochasticHistogram</td><td>MT4</td><td>未标注 · 未标注</td><td>4 个</td><td>3.3 KB</td><td>有</td><td class="au">By KawaseOsyo,TransEd…</td></tr>
-          <tr><td class="nm">Fibonacci-based Moving Averages- Part 1</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>7 个</td><td>4.4 KB</td><td>有</td><td class="au">WWMMACAU</td></tr>
-          <tr><td class="nm">Detrended_Synthetic_Price_dbarsf</td><td>MT4</td><td>主图 · 柱 / 直方图</td><td>4 个</td><td>8.7 KB</td><td>有</td><td class="au">mladen</td></tr>
-          <tr><td class="nm">wajdyss_Account_Information_Indicator_V1</td><td>MT4</td><td>主图 · 文字 / 数字</td><td>3 个</td><td>5.9 KB</td><td>有</td><td class="au">Wajdyss</td></tr>
-          <tr><td class="nm">PivotCustom_4TimeFramesmonthlyweekly</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>6 个</td><td>45.1 KB</td><td>有</td><td class="au">MetaQuotes Software C…</td></tr>
-          <tr><td class="nm">iBearsBulls_Advanced_Histo_v1.0</td><td>MT4</td><td>副图 · 柱</td><td>4 个</td><td>9.6 KB</td><td>有</td><td class="au">Nikolaos Pantzos</td></tr>
-          <tr><td class="nm">0_-_Constant_Range_Detector_-_v2</td><td>MT4</td><td>主图 · 文字 / 数字</td><td>7 个</td><td>2.2 KB</td><td>有</td><td class="au">File45</td></tr>
-          <tr><td class="nm">WAJDYSS_SSL_channel_chart_alert_indicator_v2</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>6 个</td><td>5.3 KB</td><td>有</td><td class="au">wajdyss</td></tr>
-          <tr><td class="nm">double_smoothed_stochastic_1_2_on_chart</td><td>MT5</td><td>主图 · 柱 / 直方图</td><td>11 个</td><td>11.3 KB</td><td>有</td><td class="au">mladen</td></tr>
-          <tr><td class="nm">sideway_or__trend_v_1_2_update</td><td>MT4</td><td>主图 · 文字 / 数字</td><td>1 个</td><td>4.4 KB</td><td>有</td><td class="au">reza rahmad</td></tr>
-          <tr><td class="nm">Zigzag_with_line_at_lows_and_line_at_highs</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>3 个</td><td>7.7 KB</td><td>有</td><td class="au">deVries</td></tr>
-          <tr><td class="nm">MACD Crossing the zero level (color candles)</td><td>MT5</td><td>主图 · 柱 / 直方图</td><td>5 个</td><td>14.9 KB</td><td>有</td><td class="au">Vladimir Karputov</td></tr>
-          <tr><td class="nm">Blau_-_T3_ergodic_candlestick_oscillator_1.02</td><td>MT5</td><td>副图 · 符号</td><td>7 个</td><td>8.1 KB</td><td>有</td><td class="au">mladen</td></tr>
-          <tr><td class="nm">ronz_higher_timeframe_high_n_low</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>2 个</td><td>5.3 KB</td><td>有</td><td class="au">Rony Nofrianto, Indon…</td></tr>
-          <tr><td class="nm">Rj_SlidingRangeRj_Digit_System_Alert</td><td>MT5</td><td>主图 · 柱 / 直方图</td><td>12 个</td><td>31.0 KB</td><td>有</td><td class="au">RJ Rjabkov Alexander</td></tr>
-          <tr><td class="nm">Laguerre stripped of double stochastic</td><td>MT5</td><td>副图 · 符号</td><td>3 个</td><td>11.1 KB</td><td>有</td><td class="au">mladen</td></tr>
-          <tr><td class="nm">Bunnygirl Cross and Daily Open</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>4 个</td><td>9.7 KB</td><td>有</td><td class="au">David W. Thomas</td></tr>
-          <tr><td class="nm">Accumulative swing index smoothed - fl</td><td>MT5</td><td>副图 · 连续线</td><td>6 个</td><td>13.3 KB</td><td>有</td><td class="au">mladen</td></tr>
-          <tr><td class="nm">Asymmetric bands oscillator (extended)</td><td>MT5</td><td>副图 · 连续线</td><td>5 个</td><td>11.6 KB</td><td>有</td><td class="au">mladen</td></tr>
-          <tr><td class="nm">ATR adaptive smooth Laguerre RSI (dlvl)</td><td>MT5</td><td>副图 · 连续线</td><td>4 个</td><td>14.4 KB</td><td>有</td><td class="au">mladen</td></tr>
-          <tr><td class="nm">CCI (double smoothed Wilders EMA)(fl)</td><td>MT5</td><td>副图 · 连续线</td><td>7 个</td><td>15.7 KB</td><td>有</td><td class="au">mladen</td></tr>
-          <tr><td class="nm">DSL synthetic super smoother momentum</td><td>MT5</td><td>副图 · 连续线</td><td>7 个</td><td>14.4 KB</td><td>有</td><td class="au">mladen</td></tr>
-          <tr><td class="nm">Ehlers inverse fisher transform of rsi(OMA)</td><td>MT5</td><td>副图 · 连续线</td><td>8 个</td><td>13.5 KB</td><td>有</td><td class="au">mladen</td></tr>
-          <tr><td class="nm">Hans_Indicator_x62_Cloud_System_Alert</td><td>MT5</td><td>主图 · 线 / 虚线</td><td>10 个</td><td>64.8 KB</td><td>有</td><td class="au">Shimodax</td></tr>
-          <tr><td class="nm">Historical volatility bands - high-low</td><td>MT5</td><td>主图 · 线 / 虚线</td><td>4 个</td><td>7.1 KB</td><td>有</td><td class="au">mladen</td></tr>
-          <tr><td class="nm">McClellan Summation Index (smoother)(fl)</td><td>MT5</td><td>副图 · 连续线</td><td>9 个</td><td>16.7 KB</td><td>有</td><td class="au">mladen</td></tr>
-          <tr><td class="nm">RSI candles - smoothed - with trend envelopes</td><td>MT5</td><td>副图 · 连续线</td><td>4 个</td><td>20.9 KB</td><td>有</td><td class="au">mladen</td></tr>
-          <tr><td class="nm">Standard deviation ratio adaptive EMA</td><td>MT5</td><td>主图 · 线 / 虚线</td><td>2 个</td><td>14.5 KB</td><td>有</td><td class="au">mladen</td></tr>
-          <tr><td class="nm">Standard_Deviation_Moving_Average_Ratio</td><td>MT5</td><td>副图 · 连续线</td><td>2 个</td><td>8.3 KB</td><td>有</td><td class="au">MetaQuotes Software C…</td></tr>
-          <tr><td class="nm">Sylvain_Vervoort_rainbow_moving_average</td><td>MT5</td><td>主图 · 线 / 虚线</td><td>1 个</td><td>13.7 KB</td><td>有</td><td class="au">MetaQuotes Software C…</td></tr>
-          <tr><td class="nm">Efficiency ratio directional levels</td><td>MT5</td><td>副图 · 连续线</td><td>4 个</td><td>12.1 KB</td><td>有</td><td class="au">mladen</td></tr>
-          <tr><td class="nm">Intraday Keltner channel (extended)</td><td>MT5</td><td>主图 · 线 / 虚线</td><td>3 个</td><td>8.6 KB</td><td>有</td><td class="au">mladen</td></tr>
+          <tr><td class="nm">Donchian Channels - Generalized version</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>5 个</td><td>3.5 KB</td><td>有</td><td class="au">Luis Guilherme Damiani</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">Ehlers Super Smoother Smoothed oscillator</td><td>MT4</td><td>副图 · 直方图</td><td>3 个</td><td>2.1 KB</td><td>有</td><td class="au">Julien Loutre</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">LGP_Ivanoff_Maloma-Demark_Levels</td><td>MT4</td><td>主图 · 点 / 箭头</td><td>4 个</td><td>3.6 KB</td><td>有</td><td class="au">LGP</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">(T_S_R)-Daily Range Calculator v2[1].0</td><td>MT4</td><td>主图 · 文字 / 数字</td><td>1 个</td><td>7.1 KB</td><td>有</td><td class="au">Ogeima</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">AMA Trend Line wo Range__case2</td><td>MT4</td><td>未标注 · 未标注</td><td>6 个</td><td>4.1 KB</td><td>有</td><td class="au">Profi_R</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">Ehlers Two Pole Super Smoother Filter</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>1 个</td><td>2.7 KB</td><td>有</td><td class="au">Coded by Witold Wozni…</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">Holt_double_exponential_smoothing_trend</td><td>MT4</td><td>副图 · 直方图</td><td>10 个</td><td>8.8 KB</td><td>有</td><td class="au">mladen, , MetaQuotes …</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">Candle-Closing-Time-Remaining-lCCTRp</td><td>MT4</td><td>主图 · 文字 / 数字</td><td>4 个</td><td>3.8 KB</td><td>有</td><td class="au">Foad Tahmasebi</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">KawaseOsyo_StochasticHistogram</td><td>MT4</td><td>未标注 · 未标注</td><td>4 个</td><td>3.3 KB</td><td>有</td><td class="au">By KawaseOsyo,TransEd…</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">Fibonacci-based Moving Averages- Part 1</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>7 个</td><td>4.4 KB</td><td>有</td><td class="au">WWMMACAU</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">Detrended_Synthetic_Price_dbarsf</td><td>MT4</td><td>主图 · 柱 / 直方图</td><td>4 个</td><td>8.7 KB</td><td>有</td><td class="au">mladen</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">wajdyss_Account_Information_Indicator_V1</td><td>MT4</td><td>主图 · 文字 / 数字</td><td>3 个</td><td>5.9 KB</td><td>有</td><td class="au">Wajdyss</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">PivotCustom_4TimeFramesmonthlyweekly</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>6 个</td><td>45.1 KB</td><td>有</td><td class="au">MetaQuotes Software C…</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">iBearsBulls_Advanced_Histo_v1.0</td><td>MT4</td><td>副图 · 柱</td><td>4 个</td><td>9.6 KB</td><td>有</td><td class="au">Nikolaos Pantzos</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">0_-_Constant_Range_Detector_-_v2</td><td>MT4</td><td>主图 · 文字 / 数字</td><td>7 个</td><td>2.2 KB</td><td>有</td><td class="au">File45</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">WAJDYSS_SSL_channel_chart_alert_indicator_v2</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>6 个</td><td>5.3 KB</td><td>有</td><td class="au">wajdyss</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">double_smoothed_stochastic_1_2_on_chart</td><td>MT5</td><td>主图 · 柱 / 直方图</td><td>11 个</td><td>11.3 KB</td><td>有</td><td class="au">mladen</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">sideway_or__trend_v_1_2_update</td><td>MT4</td><td>主图 · 文字 / 数字</td><td>1 个</td><td>4.4 KB</td><td>有</td><td class="au">reza rahmad</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">Zigzag_with_line_at_lows_and_line_at_highs</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>3 个</td><td>7.7 KB</td><td>有</td><td class="au">deVries</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">MACD Crossing the zero level (color candles)</td><td>MT5</td><td>主图 · 柱 / 直方图</td><td>5 个</td><td>14.9 KB</td><td>有</td><td class="au">Vladimir Karputov</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">Blau_-_T3_ergodic_candlestick_oscillator_1.02</td><td>MT5</td><td>副图 · 符号</td><td>7 个</td><td>8.1 KB</td><td>有</td><td class="au">mladen</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">ronz_higher_timeframe_high_n_low</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>2 个</td><td>5.3 KB</td><td>有</td><td class="au">Rony Nofrianto, Indon…</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">Rj_SlidingRangeRj_Digit_System_Alert</td><td>MT5</td><td>主图 · 柱 / 直方图</td><td>12 个</td><td>31.0 KB</td><td>有</td><td class="au">RJ Rjabkov Alexander</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">Laguerre stripped of double stochastic</td><td>MT5</td><td>副图 · 符号</td><td>3 个</td><td>11.1 KB</td><td>有</td><td class="au">mladen</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">Bunnygirl Cross and Daily Open</td><td>MT4</td><td>主图 · 线 / 虚线</td><td>4 个</td><td>9.7 KB</td><td>有</td><td class="au">David W. Thomas</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">Accumulative swing index smoothed - fl</td><td>MT5</td><td>副图 · 连续线</td><td>6 个</td><td>13.3 KB</td><td>有</td><td class="au">mladen</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">Asymmetric bands oscillator (extended)</td><td>MT5</td><td>副图 · 连续线</td><td>5 个</td><td>11.6 KB</td><td>有</td><td class="au">mladen</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">ATR adaptive smooth Laguerre RSI (dlvl)</td><td>MT5</td><td>副图 · 连续线</td><td>4 个</td><td>14.4 KB</td><td>有</td><td class="au">mladen</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">CCI (double smoothed Wilders EMA)(fl)</td><td>MT5</td><td>副图 · 连续线</td><td>7 个</td><td>15.7 KB</td><td>有</td><td class="au">mladen</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">DSL synthetic super smoother momentum</td><td>MT5</td><td>副图 · 连续线</td><td>7 个</td><td>14.4 KB</td><td>有</td><td class="au">mladen</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">Ehlers inverse fisher transform of rsi(OMA)</td><td>MT5</td><td>副图 · 连续线</td><td>8 个</td><td>13.5 KB</td><td>有</td><td class="au">mladen</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">Hans_Indicator_x62_Cloud_System_Alert</td><td>MT5</td><td>主图 · 线 / 虚线</td><td>10 个</td><td>64.8 KB</td><td>有</td><td class="au">Shimodax</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">Historical volatility bands - high-low</td><td>MT5</td><td>主图 · 线 / 虚线</td><td>4 个</td><td>7.1 KB</td><td>有</td><td class="au">mladen</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">McClellan Summation Index (smoother)(fl)</td><td>MT5</td><td>副图 · 连续线</td><td>9 个</td><td>16.7 KB</td><td>有</td><td class="au">mladen</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">RSI candles - smoothed - with trend envelopes</td><td>MT5</td><td>副图 · 连续线</td><td>4 个</td><td>20.9 KB</td><td>有</td><td class="au">mladen</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">Standard deviation ratio adaptive EMA</td><td>MT5</td><td>主图 · 线 / 虚线</td><td>2 个</td><td>14.5 KB</td><td>有</td><td class="au">mladen</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">Standard_Deviation_Moving_Average_Ratio</td><td>MT5</td><td>副图 · 连续线</td><td>2 个</td><td>8.3 KB</td><td>有</td><td class="au">MetaQuotes Software C…</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">Sylvain_Vervoort_rainbow_moving_average</td><td>MT5</td><td>主图 · 线 / 虚线</td><td>1 个</td><td>13.7 KB</td><td>有</td><td class="au">MetaQuotes Software C…</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">Efficiency ratio directional levels</td><td>MT5</td><td>副图 · 连续线</td><td>4 个</td><td>12.1 KB</td><td>有</td><td class="au">mladen</td><td class="au">作者+链接声明</td></tr>
+          <tr><td class="nm">Intraday Keltner channel (extended)</td><td>MT5</td><td>主图 · 线 / 虚线</td><td>3 个</td><td>8.6 KB</td><td>有</td><td class="au">mladen</td><td class="au">作者+链接声明</td></tr>
         </tbody>
       </table>
     </div>
     <p class="note">表中为静态展示的抽样数据，完整索引请到<a href="./">指标库</a>用搜索框与筛选条件查询。参数个数与文件大小以源码为准，使用前请自行编译验证。</p>
   </section>
 
+  <section id="s1b">
+    <h2><span class="no">02</span>逐条解读：这 40 个文件分别是什么 <span class="alt">Per-file reading notes</span></h2>
+    <p>下面每段只根据上表可见的文件名、平台、窗口、形态、参数个数与文件大小撰写，是本站编辑对这份文件的阅读提示，不是原作者的说明文档，也不推断未经验证的算法细节。同一套命名在不同文件里含义可能不同，实际行为请以源码和模拟盘为准。</p>
+    <div class="reading"><b>01. Donchian Channels - Generalized version<span class="tag">MT4 · 主图 · 5 个参数 · 3.5 KB</span></b><span>唐奇安通道的泛化版本，5 个可调项说明通道周期与偏移可以分别设定；画在主图上，适合观察价格突破区间上下沿。</span></div>
+    <div class="reading"><b>02. Ehlers Super Smoother Smoothed oscillator<span class="tag">MT4 · 副图 · 3 个参数 · 2.1 KB</span></b><span>在 Ehlers 超平滑滤波基础上再做一次平滑的副图振荡器，直方图绘制；3 个参数意味着平滑强度可调，牺牲一点响应速度换取更少的抖动。</span></div>
+    <div class="reading"><b>03. LGP_Ivanoff_Maloma-Demark_Levels<span class="tag">MT4 · 主图 · 4 个参数 · 3.6 KB</span></b><span>把 Ivanoff 与 Demark _two 类价位思路合并的标记工具，用箭头落点提示关键水平位，主图显示，4 个参数控制标记范围。</span></div>
+    <div class="reading"><b>04. (T_S_R)-Daily Range Calculator v2[1].0<span class="tag">MT4 · 主图 · 1 个参数 · 7.1 KB</span></b><span>以文字/数字直接显示日内波幅的轻量工具，只有一个参数，说明计算口径基本固定；适合快速读数，不做图形叠加。</span></div>
+    <div class="reading"><b>05. AMA Trend Line wo Range__case2<span class="tag">MT4 · 未标注窗口 · 6 个参数 · 4.1 KB</span></b><span>自适应移动平均趋势线的一个变体，6 个参数显示周期与平滑方式都可调整；收录信息未标注窗口与形态，使用前需在图表上确认绘制位置。</span></div>
+    <div class="reading"><b>06. Ehlers Two Pole Super Smoother Filter<span class="tag">MT4 · 主图 · 1 个参数 · 2.7 KB</span></b><span>双极点超平滑滤波器，仅 1 个参数，行为接近固定截止频率；主图线形叠加，适合作为降噪后的价格参考线。</span></div>
+    <div class="reading"><b>07. Holt_double_exponential_smoothing_trend<span class="tag">MT4 · 副图 · 10 个参数 · 8.8 KB</span></b><span>基于 Holt 双指数平滑的趋势指标，10 个参数属于偏高配置，通常意味着快慢周期与平滑系数分开暴露；副图直方图显示。</span></div>
+    <div class="reading"><b>08. Candle-Closing-Time-Remaining-lCCTRp<span class="tag">MT4 · 主图 · 4 个参数 · 3.8 KB</span></b><span>把当前 K 线距离收盘的剩余时间用数字写在图上，4 个参数；属于时间提示类工具，不产生买卖信号。</span></div>
+    <div class="reading"><b>09. KawaseOsyo_StochasticHistogram<span class="tag">MT4 · 未标注窗口 · 4 个参数 · 3.3 KB</span></b><span>随机指标的直方图变体，4 个参数；收录未标注窗口与形态，从命名看属于振荡器家族，需自行确认它是画在主图还是副图。</span></div>
+    <div class="reading"><b>10. Fibonacci-based Moving Averages- Part 1<span class="tag">MT4 · 主图 · 7 个参数 · 4.4 KB</span></b><span>以斐波那契数列设定周期的一组均线，7 个参数说明可接受多组周期组合；主图线形，用来观察多层均线的排列。</span></div>
+    <div class="reading"><b>11. Detrended_Synthetic_Price_dbarsf<span class="tag">MT4 · 主图 · 4 个参数 · 8.7 KB</span></b><span>对价格做去趋势后再合成显示的工具，柱/直方图绘制，4 个参数；副图属性明显，用于观察去除趋势成分后的剩余结构。</span></div>
+    <div class="reading"><b>12. wajdyss_Account_Information_Indicator_V1<span class="tag">MT4 · 主图 · 3 个参数 · 5.9 KB</span></b><span>把账户信息以文字形式写在图表上的辅助工具，3 个参数；与行情算法无关，适合做盘面信息面板。</span></div>
+    <div class="reading"><b>13. PivotCustom_4TimeFramesmonthlyweekly<span class="tag">MT4 · 主图 · 6 个参数 · 45.1 KB</span></b><span>跨四个时间周期（含月线与周线）的枢轴点工具，6 个参数；45 KB 的体量在样本中偏大，通常来自多周期取数辅助代码。</span></div>
+    <div class="reading"><b>14. iBearsBulls_Advanced_Histo_v1.0<span class="tag">MT4 · 副图 · 4 个参数 · 9.6 KB</span></b><span>以柱形区分多空力度的副图指标，4 个参数；柱体方向提供直观读数，但颜色与信号含义要对照源码默认值确认。</span></div>
+    <div class="reading"><b>15. 0_-_Constant_Range_Detector_-_v2<span class="tag">MT4 · 主图 · 7 个参数 · 2.2 KB</span></b><span>固定波幅检测工具，7 个参数而文件仅 2.2 KB，说明参数主要用于阈值判断；文字输出，适合扫描是否出现特定波动区间。</span></div>
+    <div class="reading"><b>16. WAJDYSS_SSL_channel_chart_alert_indicator_v2<span class="tag">MT4 · 主图 · 6 个参数 · 5.3 KB</span></b><span>SSL 通道类指标的带警报版本，6 个参数，主图线形；除了通道本身还带提示功能，使用前应检查警报触发条件。</span></div>
+    <div class="reading"><b>17. double_smoothed_stochastic_1_2_on_chart<span class="tag">MT5 · 主图 · 11 个参数 · 11.3 KB</span></b><span>双重平滑随机指标，11 个参数在样本里属于多配置档；画在主图上而不是常见的副图，说明作者做了坐标适配。</span></div>
+    <div class="reading"><b>18. sideway_or__trend_v_1_2_update<span class="tag">MT4 · 主图 · 1 个参数 · 4.4 KB</span></b><span>判断行情处于震荡还是趋势状态的文字型工具，仅 1 个参数；输出是状态文字而非曲线，适合作为其他策略的前置过滤器。</span></div>
+    <div class="reading"><b>19. Zigzag_with_line_at_lows_and_line_at_highs<span class="tag">MT4 · 主图 · 3 个参数 · 7.7 KB</span></b><span>在高低点之间连线的之字形工具，3 个参数；主图线形，用来标出主要摆动结构，需注意这类画线普遍存在历史重绘特性。</span></div>
+    <div class="reading"><b>20. MACD Crossing the zero level (color candles)<span class="tag">MT5 · 主图 · 5 个参数 · 14.9 KB</span></b><span>以 MACD 穿越零轴为条件给 K 线上色的 MT5 指标，5 个参数，14.9 KB；把振荡器信号映射到价格柱上，便于目视核对。</span></div>
+    <div class="reading"><b>21. Blau_-_T3_ergodic_candlestick_oscillator_1.02<span class="tag">MT5 · 副图 · 7 个参数 · 8.1 KB</span></b><span>基于 T3 平滑的遍历K线振荡器，副图符号绘制，7 个参数；属于 John Ehlers 一脉的滤波思路，参数影响平滑程度。</span></div>
+    <div class="reading"><b>22. ronz_higher_timeframe_high_n_low<span class="tag">MT4 · 主图 · 2 个参数 · 5.3 KB</span></b><span>读取更高周期高低点并在当前图画线，2 个参数；主图显示，是多周期分析里结构最简单的一种实现方式。</span></div>
+    <div class="reading"><b>23. Rj_SlidingRangeRj_Digit_System_Alert<span class="tag">MT5 · 主图 · 12 个参数 · 31.0 KB</span></b><span>滑动区间加数字系统的带警报工具，12 个参数为样本最高档之一，31 KB 体量也偏大；通常意味着警报条件与区间参数较多。</span></div>
+    <div class="reading"><b>24. Laguerre stripped of double stochastic<span class="tag">MT5 · 副图 · 3 个参数 · 11.1 KB</span></b><span>去掉双重随机部分的 Laguerre 指标变体，副图符号显示，3 个参数； Laguerre 滤波器本身对短周期数据敏感。</span></div>
+    <div class="reading"><b>25. Bunnygirl Cross and Daily Open<span class="tag">MT4 · 主图 · 4 个参数 · 9.7 KB</span></b><span>把 Bunnygirl 交叉信号与每日开盘价结合的主图工具，4 个参数；叠加了日内基准线，便于判断价格在开盘价哪一侧。</span></div>
+    <div class="reading"><b>26. Accumulative swing index smoothed - fl<span class="tag">MT5 · 副图 · 6 个参数 · 13.3 KB</span></b><span>累计摆动指数的平滑版本，副图连续线，6 个参数；连续线形态说明它强调用斜率而非柱体颜色表达强弱。</span></div>
+    <div class="reading"><b>27. Asymmetric bands oscillator (extended)<span class="tag">MT5 · 副图 · 5 个参数 · 11.6 KB</span></b><span>非对称带状振荡器的扩展版，副图连续线，5 个参数；上下带宽度可不同，适合观察价格在带内偏移的方向性。</span></div>
+    <div class="reading"><b>28. ATR adaptive smooth Laguerre RSI (dlvl)<span class="tag">MT5 · 副图 · 4 个参数 · 14.4 KB</span></b><span>用 ATR 动态调整平滑强度的 Laguerre RSI，副图连续线，4 个参数；波动大时自动放缓，属于自适应类实现。</span></div>
+    <div class="reading"><b>29. CCI (double smoothed Wilders EMA)(fl)<span class="tag">MT5 · 副图 · 7 个参数 · 15.7 KB</span></b><span>用双重平滑 Wilders EMA 改造的 CCI，副图连续线，7 个参数；相比标准 CCI 更平滑，适合减少频繁穿越。</span></div>
+    <div class="reading"><b>30. DSL synthetic super smoother momentum<span class="tag">MT5 · 副图 · 7 个参数 · 14.4 KB</span></b><span>合成价格经超平滑处理后取动量的指标，副图连续线，7 个参数；属于 Ehlers 滤波体系的动量表达。</span></div>
+    <div class="reading"><b>31. Ehlers inverse fisher transform of rsi(OMA)<span class="tag">MT5 · 副图 · 8 个参数 · 13.5 KB</span></b><span>对 RSI 做逆费雪变换的 MT5 指标，8 个参数为样本中较高档；副图连续线，变换目的是让极端值区域更容易分辨。</span></div>
+    <div class="reading"><b>32. Hans_Indicator_x62_Cloud_System_Alert<span class="tag">MT5 · 主图 · 10 个参数 · 64.8 KB</span></b><span>云图系统的带警报版本，10 个参数且文件 64.8 KB 为样本最大；体量来自多组件绘图与警报逻辑，使用前需逐项核对默认值。</span></div>
+    <div class="reading"><b>33. Historical volatility bands - high-low<span class="tag">MT5 · 主图 · 4 个参数 · 7.1 KB</span></b><span>用高低价计算历史波动率带的 MT5 指标，主图线形，4 个参数；把波动率转成价格通道，便于识别波动收缩与扩张。</span></div>
+    <div class="reading"><b>34. McClellan Summation Index (smoother)(fl)<span class="tag">MT5 · 副图 · 9 个参数 · 16.7 KB</span></b><span>麦克莱伦 summation 指数的平滑版本，副图连续线，9 个参数；原指标多用于市场广度，外汇图表上应谨慎解释其含义。</span></div>
+    <div class="reading"><b>35. RSI candles - smoothed - with trend envelopes<span class="tag">MT5 · 副图 · 4 个参数 · 20.9 KB</span></b><span>把 RSI 画成 K 线并叠加趋势包络的 MT5 指标，副图连续线，4 个参数；用蜡烛形态表达振荡器，便于看力度变化。</span></div>
+    <div class="reading"><b>36. Standard deviation ratio adaptive EMA<span class="tag">MT5 · 主图 · 2 个参数 · 14.5 KB</span></b><span>按标准差比率自适应调整周期的 EMA，主图线形，仅 2 个参数；波动放大时自动放慢均线，属于轻量的自适应均线实现。</span></div>
+    <div class="reading"><b>37. Standard_Deviation_Moving_Average_Ratio<span class="tag">MT5 · 副图 · 2 个参数 · 8.3 KB</span></b><span>标准差与均线的比值指标，副图连续线，2 个参数；与上一项名称接近但绘制位置和结构不同，是两份独立源码。</span></div>
+    <div class="reading"><b>38. Sylvain_Vervoort_rainbow_moving_average<span class="tag">MT5 · 主图 · 1 个参数 · 13.7 KB</span></b><span>Sylvain Vervoort 提出的多层彩虹均线，主图线形且只有 1 个参数；用一组固定周期均线展示趋势层次。</span></div>
+    <div class="reading"><b>39. Efficiency ratio directional levels<span class="tag">MT5 · 副图 · 4 个参数 · 12.1 KB</span></b><span>以效率比率决定方向性水平的副图指标，4 个参数；效率比用于区分趋势与震荡，再据此给出水平读数。</span></div>
+    <div class="reading"><b>40. Intraday Keltner channel (extended)<span class="tag">MT5 · 主图 · 3 个参数 · 8.6 KB</span></b><span>日内肯特纳通道的扩展版，主图线形，3 个参数；用 ATR 决定通道宽度，适合观察日内价格波动边界。</span></div>
+    <p class="note">这些解读文字为本站原创，每段只对应上表中的一行；完整索引请到<a href="./">指标库</a>检索。</p>
+  </section>
+
   <section id="s2">
-    <h2><span class="no">02</span>各字段是怎么来的 <span class="alt">Field definitions</span></h2>
+    <h2><span class="no">03</span>各字段是怎么来的 <span class="alt">Field definitions</span></h2>
     <p><b>可调参数</b>由脚本扫描源码头部的 <code>input</code> / <code>extern</code> / <code>sinput</code> 声明计数得到，反映该文件实际暴露了多少个可配置项；显示「未检出」表示源码里没有这类声明，行为基本写死。<b>原作者</b>与来源链接取自源码内的 <code>#property copyright</code> / <code>#property link</code>，是作者自己的声明，本站原样保留、不做认证，也不删改任何版权头。</p>
     <p><b>窗口 / 形态</b>按收录时的展示信息整理，主图指标叠在价格上，副图指标独占一个子窗口；<b>预览图</b>表示收录时是否拿到了截图，与信号质量无关。目前说明文案按平台、窗口、形态、参数档、截图有无、文件大小等真实维度细分为 113 类，平均每段说明覆盖 88.2 条，详情页还会附上该条专属的文件档案，因此没有两条详情正文完全相同。</p>
     <span class="tr">Input counts come from input / extern / sinput declarations. Author and link values come from #property copyright / #property link headers and are reproduced verbatim. Window and drawing style follow the archive metadata; a preview image does not imply anything about signal quality.</span>
@@ -147,7 +198,7 @@
   </section>
 
   <section id="s3">
-    <h2><span class="no">03</span>怎么读这张表 <span class="alt">How to read it</span></h2>
+    <h2><span class="no">04</span>怎么读这张表 <span class="alt">How to read it</span></h2>
     <ul>
       <li><b>参数不是越多越好。</b>0 个或「未检出」通常意味着行为写死，常见于固定周期的显示类小工具；10 个以上往往是多合一面板，或带警报、多时间周期、颜色配置的复合指标。下载前先看默认值，别在实盘上边用边猜。</li>
       <li><b>文件大小只作参考。</b>超过 40 KB 的文件常常内嵌了绘图辅助函数或读取多个周期的历史数据，但体积与算法复杂度并不严格相关，几 KB 的源码也可能包含很绕的数学处理。</li>
